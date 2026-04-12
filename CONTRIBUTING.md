@@ -31,6 +31,11 @@ Welcome! Thank you for contributing to our community repository. This document p
 1. [README.md](README.md) - Overall repository structure and purpose
 2. [SECURITY.md](SECURITY.md) - Security requirements and compliance
 
+### Code of Conduct
+
+This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
+For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
+
 ---
 
 ## Getting Started
