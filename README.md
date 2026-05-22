@@ -129,6 +129,17 @@ Link back to CONTRIBUTING.md for collaboration guidelines.
 
 ## 📋 Collaboration Guidelines
 
+### Repository Enforcement (Required)
+
+- Branch-first workflow is mandatory for all contributors.
+- Follow the repository folder structure in this README and `CONTRIBUTING.md`.
+- Every PR must include an automatic Copilot agent review.
+- Direct push to `main` is allowed only for GitHub administrators.
+
+Detailed policy and instructions:
+- `CONTRIBUTING.md`
+- `.github/copilot-instructions.md`
+
 ### **Ownership & Responsibility**
 
 ✅ **DO:**

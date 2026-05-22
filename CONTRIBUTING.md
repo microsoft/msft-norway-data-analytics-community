@@ -82,6 +82,22 @@ touch projects/[your-name]/[project-name]/README.md
 # - Add documentation
 ```
 
+## Repository Enforcement Policy
+
+The following rules apply to all contributors and all branches:
+
+1. Create and work from a branch for every change. Do not commit directly on `main`.
+2. Keep all contributions aligned with the repository folder structure defined in `README.md` and this guide.
+3. Every Pull Request must receive a Copilot agent review automatically when the PR is created.
+4. Direct push to `main` is only allowed for GitHub administrators through repository branch protection/rulesets.
+
+Repository maintainers should configure and enforce this in GitHub settings:
+- Branch protection or rulesets on `main` with direct pushes blocked for non-admins.
+- Required Pull Request workflow for all non-admin contributors.
+- Automatic Copilot review request for newly created Pull Requests.
+
+Reference: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide
+
 ---
 
 ## Your Folder Structure
