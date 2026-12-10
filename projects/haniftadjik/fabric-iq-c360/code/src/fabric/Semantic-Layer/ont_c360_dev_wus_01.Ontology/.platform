@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Ontology",
+    "displayName": "ont_c360_dev_wus_01"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c78dc648-7cc8-8bf6-4865-54992de1e269"
+  }
+}

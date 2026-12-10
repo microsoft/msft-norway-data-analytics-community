@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/relationshipType/1.0.0/schema.json",
+  "namespace": "usertypes",
+  "id": "6526697534803905239",
+  "name": "Summarizes_Customer",
+  "namespaceType": "Custom",
+  "source": {
+    "entityTypeId": "157711238537783"
+  },
+  "target": {
+    "entityTypeId": "104422397507423"
+  }
+}

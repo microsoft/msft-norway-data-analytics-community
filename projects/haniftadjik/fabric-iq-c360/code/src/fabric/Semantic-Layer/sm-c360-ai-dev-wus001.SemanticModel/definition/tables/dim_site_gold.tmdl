@@ -1,0 +1,64 @@
+table dim_site_gold
+	lineageTag: 196d3d9c-ab7c-4666-b88a-d8f095aa7bb4
+	sourceLineageTag: [dbo].[dim_site_gold]
+
+	column site_id
+		dataType: string
+		lineageTag: f93cf6bd-471f-41c5-8a74-75d90ee2a999
+		sourceLineageTag: site_id
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 94469cf9-2078-49ad-a8f3-a0a7d9e8b9fc
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name
+		dataType: string
+		lineageTag: f020f1f0-11bc-429c-9350-58afed8b4107
+		sourceLineageTag: site_name
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_code
+		dataType: string
+		lineageTag: b3232197-cbf4-4d0e-a846-594d26eebcc5
+		sourceLineageTag: country_code
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: string
+		lineageTag: a062b440-145a-4db8-b577-6103dc571976
+		sourceLineageTag: site_key
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: string
+		lineageTag: dcc07a98-eb6f-4b08-88de-0e731afa85da
+		sourceLineageTag: customer_key
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_site_gold = entity
+		mode: directLake
+		source
+			entityName: dim_site_gold
+			expressionSource: 'DirectLake - lh_c360_dev_wus_gold_01'
+

@@ -1,0 +1,30 @@
+# Secrets and local config — never commit
+*.env
+.env.*
+policy-weaver-config.yaml
+*.secret
+*.pem
+*.key
+
+# Terraform (if you add your own)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.example.tfvars
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local scratch
+scripts/.tmp/
+*.log

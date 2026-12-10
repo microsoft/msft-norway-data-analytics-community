@@ -1,0 +1,63 @@
+# Databricks Asset Bundle for the UC-to-Fabric governance demo.
+# Same shape as a typical medallion bundle: notebooks wired into a job,
+# with the names you care about exposed as bundle variables.
+# https://docs.databricks.com/dev-tools/bundles/index.html
+
+bundle:
+  name: uc-to-fabric
+
+variables:
+  workspace_host:
+    description: Azure Databricks workspace URL (https://adb-....azuredatabricks.net)
+  catalog:
+    description: Target Unity Catalog catalog
+  silver_schema:
+    description: Silver schema to create/use
+    default: demo_silver
+  volume_dir:
+    description: UC Volume directory holding the uploaded sample CSVs
+  group_steward:
+    description: Steward group — all tables, all regions, unmasked
+  group_analyst_a:
+    description: Analyst group A — operations table only, region-scoped, masked
+  region_a:
+    description: Region visible to analyst group A
+    default: Benelux
+  group_analyst_b:
+    description: Analyst group B — operations + cost ledger, region-scoped
+  region_b:
+    description: Region visible to analyst group B
+    default: DACH
+
+resources:
+  jobs:
+    uc_to_fabric_demo:
+      name: "[${bundle.target}] silver + governance"
+      tasks:
+        - task_key: raw_to_silver
+          notebook_task:
+            notebook_path: ./notebooks/01-raw-to-silver.ipynb
+            base_parameters:
+              catalog: ${var.catalog}
+              silver_schema: ${var.silver_schema}
+              volume_dir: ${var.volume_dir}
+        - task_key: governance
+          depends_on:
+            - task_key: raw_to_silver
+          notebook_task:
+            notebook_path: ./notebooks/02-governance.ipynb
+            base_parameters:
+              catalog: ${var.catalog}
+              silver_schema: ${var.silver_schema}
+              group_steward: ${var.group_steward}
+              group_analyst_a: ${var.group_analyst_a}
+              region_a: ${var.region_a}
+              group_analyst_b: ${var.group_analyst_b}
+              region_b: ${var.region_b}
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: ${var.workspace_host}

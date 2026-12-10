@@ -1,0 +1,4 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/publishInfo/1.0.0/schema.json",
+  "description": "Customer 360 operational analytics assistant for Contoso. Answers questions about risk trends, false alarm rates, support case volumes, and service efficiency across customers, sites, and regions. Queries Gold lakehouse and semantic model to provide insights on alarm patterns, identify high-risk locations, and track operational KPIs."
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "c78dc648-7cc8-8bf6-4865-54992de1e269",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "dataSourceInstructions": null,
+  "displayName": "ont_c360_dev_wus_01",
+  "type": "ontology",
+  "userDescription": null,
+  "metadata": {},
+  "elements": [
+    {
+      "id": "DailyActivity",
+      "is_selected": true,
+      "display_name": "DailyActivity",
+      "type": "ontology.entity",
+      "description": "alarm_events_count,country_code,customer_id,customer_key,customer_name,date,date_key,day,fact_id,false_alarm_count,false_alarm_rate,is_active_customer,is_weekend,month,risk_band,risk_score,sales_region,segment,service_hours,service_minutes,site_id,site_key,site_name,support_case_rate,support_cases_count,year",
+      "children": []
+    },
+    {
+      "id": "Site",
+      "is_selected": true,
+      "display_name": "Site",
+      "type": "ontology.entity",
+      "description": "country_code,customer_id,customer_key,site_id,site_key,site_name",
+      "children": []
+    },
+    {
+      "id": "Date",
+      "is_selected": true,
+      "display_name": "Date",
+      "type": "ontology.entity",
+      "description": "date,date_key,day,is_weekend,month,year",
+      "children": []
+    },
+    {
+      "id": "Customer",
+      "is_selected": true,
+      "display_name": "Customer",
+      "type": "ontology.entity",
+      "description": "customer_id,customer_key,customer_name,is_active_customer,sales_region,segment",
+      "children": []
+    },
+    {
+      "id": "CustomerDailyKPI",
+      "is_selected": true,
+      "display_name": "CustomerDailyKPI",
+      "type": "ontology.entity",
+      "description": "active_sites,alarm_events_count,avg_risk_score,customer_id,customer_key,customer_name,date,date_key,false_alarm_count,false_alarm_rate,month,sales_region,segment,service_hours,service_minutes,support_cases_count,year",
+      "children": []
+    },
+    {
+      "id": "RegionDailyKPI",
+      "is_selected": true,
+      "display_name": "RegionDailyKPI",
+      "type": "ontology.entity",
+      "description": "alarm_events_count,avg_risk_score,customers,date,date_key,false_alarm_count,false_alarm_rate,month,sales_region,service_hours,service_minutes,sites,support_cases_count,year",
+      "children": []
+    }
+  ]
+}

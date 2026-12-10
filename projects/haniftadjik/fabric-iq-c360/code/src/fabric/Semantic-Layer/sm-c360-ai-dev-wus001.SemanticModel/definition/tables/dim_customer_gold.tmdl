@@ -1,0 +1,93 @@
+table dim_customer_gold
+	lineageTag: 30a9d3ab-a979-4f11-9388-48c8912399b3
+	sourceLineageTag: [dbo].[dim_customer_gold]
+
+	measure ServiceMinutesPerAlarm =
+			
+			DIVIDE(
+			    SUM(fact_customer_site_daily_gold[service_minutes]),
+			    SUM(fact_customer_site_daily_gold[alarm_events_count]),
+			    0
+			)
+		lineageTag: b69ba860-8163-4dc1-aa31-6c3759a7791d
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PotentialHoursSaved10Pct = ```
+			
+			(SUM(fact_customer_site_daily_gold[false_alarm_count]) * 0.10) * 
+			(DIVIDE(
+			    SUM(fact_customer_site_daily_gold[service_minutes]),
+			    SUM(fact_customer_site_daily_gold[alarm_events_count]),
+			    0
+			) / 60)
+			```
+		lineageTag: 6da979a5-b45c-4026-ba98-9026299d3dd8
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column customer_id
+		dataType: string
+		lineageTag: 349c3377-3808-40b1-b928-7fe4c291665f
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 852d3ff6-d47d-46bd-a1e7-760bc015b63e
+		sourceLineageTag: customer_name
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 92770336-0517-45e6-9f37-6b392cf0a9c6
+		sourceLineageTag: segment
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_region
+		dataType: string
+		lineageTag: e73b7a1f-6920-4aff-a516-5f7dd577e21e
+		sourceLineageTag: sales_region
+		summarizeBy: none
+		sourceColumn: sales_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bf06902a-6e40-4399-b6db-11fa5c117311
+		sourceLineageTag: is_active_customer
+		summarizeBy: none
+		sourceColumn: is_active_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: string
+		lineageTag: 5bf58bdc-06e8-4c3d-b685-565aed40e54d
+		sourceLineageTag: customer_key
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer_gold = entity
+		mode: directLake
+		source
+			entityName: dim_customer_gold
+			expressionSource: 'DirectLake - lh_c360_dev_wus_gold_01'
+

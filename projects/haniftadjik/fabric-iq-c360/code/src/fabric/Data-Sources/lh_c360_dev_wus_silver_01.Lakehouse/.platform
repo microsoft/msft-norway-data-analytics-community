@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_c360_dev_wus_silver_01"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6bdcfbfc-b8d7-9f3f-4d9e-8e1794263de5"
+  }
+}

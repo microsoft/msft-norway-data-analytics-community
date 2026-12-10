@@ -1,0 +1,72 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "86c97757-fcee-4d12-96a7-d8c3057f0076",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "alarm_events_count",
+        "targetPropertyId": "2701083851819161481"
+      },
+      {
+        "sourceColumnName": "avg_risk_score",
+        "targetPropertyId": "2701083849369506170"
+      },
+      {
+        "sourceColumnName": "customers",
+        "targetPropertyId": "2701083850688539837"
+      },
+      {
+        "sourceColumnName": "date",
+        "targetPropertyId": "2701083852381467960"
+      },
+      {
+        "sourceColumnName": "date_key",
+        "targetPropertyId": "2701083850838597453"
+      },
+      {
+        "sourceColumnName": "false_alarm_count",
+        "targetPropertyId": "2701083849468397615"
+      },
+      {
+        "sourceColumnName": "false_alarm_rate",
+        "targetPropertyId": "2701083850496334681"
+      },
+      {
+        "sourceColumnName": "month",
+        "targetPropertyId": "2701083852642511479"
+      },
+      {
+        "sourceColumnName": "sales_region",
+        "targetPropertyId": "2701083850682847178"
+      },
+      {
+        "sourceColumnName": "service_hours",
+        "targetPropertyId": "2701083849903851012"
+      },
+      {
+        "sourceColumnName": "service_minutes",
+        "targetPropertyId": "2701083895577508881"
+      },
+      {
+        "sourceColumnName": "sites",
+        "targetPropertyId": "2701083893035598464"
+      },
+      {
+        "sourceColumnName": "support_cases_count",
+        "targetPropertyId": "2701083893218776565"
+      },
+      {
+        "sourceColumnName": "year",
+        "targetPropertyId": "2701083893078589613"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "00000000-0000-0000-0000-000000000000",
+      "itemId": "cc93c5a7-928d-a41d-447c-8ca97c9ab4dd",
+      "sourceTableName": "region_daily_kpi_gold",
+      "sourceSchema": null
+    }
+  }
+}

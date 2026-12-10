@@ -1,0 +1,112 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/overviews/1.0.0/schema.json",
+  "widgets": [
+    {
+      "type": "graph",
+      "id": "682185a9-5df7-40bb-b352-8770b5bab7e7",
+      "title": null
+    },
+    {
+      "type": "file",
+      "id": "710ca465-eaa1-4c20-9e7b-3148796288b0",
+      "title": null
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409126802913581",
+      "id": "77ae1913-8990-422d-b772-4e32fca0d363",
+      "title": "alarm_events_count"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409126694979730",
+      "id": "bd219fcd-341f-49d1-8f11-2b9b969542b5",
+      "title": "country_code"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409126662734160",
+      "id": "aadaf580-17d4-4485-9d2b-b6416f0ba7a4",
+      "title": "customer_id"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409127110703460",
+      "id": "ae7c06b2-b0ca-4ce4-b629-a567dc6810f8",
+      "title": "customer_key"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409126344504633",
+      "id": "879562ab-80a2-40c4-b350-383fb75f3238",
+      "title": "customer_name"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409126662323064",
+      "id": "d0bb41a5-6133-46b5-af5a-6dbb225019e1",
+      "title": "day"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409125309977449",
+      "id": "53b4a314-1f0e-4ddb-b0ec-b8268fa2f6af",
+      "title": "false_alarm_count"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409125240585211",
+      "id": "6fa8b412-3c86-42c3-908e-cee0cfcca10b",
+      "title": "false_alarm_rate"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409124641329495",
+      "id": "acc1eeb2-0bc0-4a79-911c-ff020501919b",
+      "title": "is_active_customer"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409126102125240",
+      "id": "3c138e32-96fc-4de6-b27d-3430729a5b81",
+      "title": "is_weekend"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409127243462087",
+      "id": "f3161faf-7fc3-4000-8d52-0f60b3da6525",
+      "title": "month"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409125390268281",
+      "id": "7abd4dcf-ebc1-4698-86f5-164f83543de0",
+      "title": "risk_band"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409125926580644",
+      "id": "75757a55-5b5e-44f5-9334-891a3cd28744",
+      "title": "risk_score"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409123540768234",
+      "id": "7be7015f-adef-4cee-8b5a-316492d05bc7",
+      "title": "sales_region"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409124819094690",
+      "id": "d39cc751-98ba-4043-81a6-10290fac80dc",
+      "title": "segment"
+    },
+    {
+      "type": "barChart",
+      "yAxisPropertyId": "2625409127301157170",
+      "id": "536cfe5b-be2b-451f-b2b7-0de8c94be631",
+      "title": "service_hours"
+    }
+  ],
+  "settings": null
+}

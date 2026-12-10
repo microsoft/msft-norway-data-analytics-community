@@ -1,0 +1,50 @@
+[
+  {
+    "name": "fact_customer_site_daily",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "deeb56e4-cd82-4638-943a-e56ee26e4769",
+        "location": "https://sawussectorwsdemo01.dfs.core.windows.net",
+        "subpath": "/c365-silver/c360-tables/delta_upload/fact_customer_site_daily"
+      }
+    }
+  },
+  {
+    "name": "dim_site",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "deeb56e4-cd82-4638-943a-e56ee26e4769",
+        "location": "https://sawussectorwsdemo01.dfs.core.windows.net",
+        "subpath": "/c365-silver/c360-tables/delta_upload/dim_site"
+      }
+    }
+  },
+  {
+    "name": "dim_date",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "deeb56e4-cd82-4638-943a-e56ee26e4769",
+        "location": "https://sawussectorwsdemo01.dfs.core.windows.net",
+        "subpath": "/c365-silver/c360-tables/delta_upload/dim_date"
+      }
+    }
+  },
+  {
+    "name": "dim_customer",
+    "path": "/Tables",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "deeb56e4-cd82-4638-943a-e56ee26e4769",
+        "location": "https://sawussectorwsdemo01.dfs.core.windows.net",
+        "subpath": "/c365-silver/c360-tables/delta_upload/dim_customer"
+      }
+    }
+  }
+]

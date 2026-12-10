@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+*.env
+.azure/
+.DS_Store
+Thumbs.db
+
+# These are application sources, not the monorepo's ignored Python lib output.
+!apps/operations-hub/src/lib/
+!apps/operations-hub/src/lib/**
+
+# Documents for a particular delivery do not belong in this sample.
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.pdf
+**/private/
+**/*handover*
+**/*agenda*

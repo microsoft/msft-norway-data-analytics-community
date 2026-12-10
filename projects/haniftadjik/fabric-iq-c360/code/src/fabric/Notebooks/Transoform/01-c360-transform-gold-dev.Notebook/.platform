@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "01-c360-transform-gold-dev"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1138a42d-32a1-a423-4fcb-8f937dd15ce0"
+  }
+}

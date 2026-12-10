@@ -1,0 +1,59 @@
+table dim_date_gold
+	lineageTag: aeefe919-7bec-4499-bfec-5a6e7b4c9f62
+	sourceLineageTag: [dbo].[dim_date_gold]
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: d44e18d1-786e-4b1b-ba60-807d1f7c2650
+		sourceLineageTag: year
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: bd71a93b-ed1c-490c-8062-9e3640275340
+		sourceLineageTag: month
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: dc9cbfd3-02a9-48fe-892e-a887a095915b
+		sourceLineageTag: day
+		summarizeBy: none
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f55b6b7c-8148-407f-bfdf-4f161a24752c
+		sourceLineageTag: is_weekend
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: string
+		lineageTag: 14d8dce9-c07e-40b4-89cc-aa40880b7760
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date_gold = entity
+		mode: directLake
+		source
+			entityName: dim_date_gold
+			expressionSource: 'DirectLake - lh_c360_dev_wus_gold_01'
+

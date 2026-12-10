@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataAgent",
+    "displayName": "da-c360-shortcut-dev-wus-001"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f99cb412-9dff-b01d-433e-bda5bb6a5a0f"
+  }
+}

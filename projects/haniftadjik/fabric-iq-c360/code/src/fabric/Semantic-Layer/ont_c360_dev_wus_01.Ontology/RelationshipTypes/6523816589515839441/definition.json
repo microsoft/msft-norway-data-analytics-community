@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/relationshipType/1.0.0/schema.json",
+  "namespace": "usertypes",
+  "id": "6523816589515839441",
+  "name": "For_Date",
+  "namespaceType": "Custom",
+  "source": {
+    "entityTypeId": "157711238537783"
+  },
+  "target": {
+    "entityTypeId": "214899491231746"
+  }
+}

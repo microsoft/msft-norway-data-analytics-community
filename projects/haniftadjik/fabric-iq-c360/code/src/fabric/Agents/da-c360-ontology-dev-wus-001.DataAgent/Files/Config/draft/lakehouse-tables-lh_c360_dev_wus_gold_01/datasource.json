@@ -1,0 +1,759 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "cc93c5a7-928d-a41d-447c-8ca97c9ab4dd",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "dataSourceInstructions": "## Table Selection Strategy\n**For site-level detail and root cause analysis:** Use fact_customer_site_daily_gold. This is the finest grain (customer-site-date). Required when the query needs to identify which specific site is driving a metric or when drilling down from customer-level aggregates.\n**For customer-level summaries and trends:** Use customer_daily_kpi_gold. Pre-aggregated to customer-day grain. Includes active_sites count and pre-calculated averages. Much faster than aggregating the fact table. Use this as your default for any \"by customer\" query.\n**For regional analysis and territory comparison:** Use region_daily_kpi_gold. Pre-aggregated to region-day grain. Includes customer and site counts. Ideal for leadership dashboards and regional performance reviews.\n**Always join to dimensions for readable output:** Never return surrogate keys (customer_key, site_key, date_key) without joining to dim_customer_gold, dim_site_gold, and dim_date_gold to get human-readable names and attributes.\n\n---\n\n## Performance Optimization\n**Start aggregated, drill down only when needed:** Query customer_daily_kpi_gold or region_daily_kpi_gold first. Only query fact_customer_site_daily_gold if the user explicitly asks for site-level detail or if you need to explain \"why\" at the location level.\n**Date filtering:** Always filter on year, month, and day columns for partition pruning. Avoid filtering on calculated date expressions. Preferred: WHERE year = 2026 AND month = 5. Avoid: WHERE DATEFROMPARTS(year, month, day) = '2026-05-28'.\n**Limit result sets:** Default to TOP 10 or TOP 20 for ranked queries unless user specifies otherwise. For time-series, limit to 90 days maximum unless user explicitly requests longer periods.\n\n---\n\n## Data Quality Notes\n**Missing rows indicate no activity:** If a customer-site-date combination is absent from fact_customer_site_daily_gold, it means no data was recorded that day (not zero activity). Do not fill gaps with zeros. Explicitly state \"No data available for [date]\" in results.\n**Risk score validation:** Risk_score should always be between 0.0 and 1.0. If you encounter values outside this range, flag them as data quality issues and exclude from calculations.\n**Service time consistency:** If support_cases_count is greater than 0 but service_minutes equals 0, this indicates incomplete data capture. Flag these records and optionally exclude from service efficiency calculations.\n**Denormalized columns in fact table:** The fact_customer_site_daily_gold table contains denormalized dimension attributes (customer_name, site_name, country_code, sales_region, segment) for convenience. These should match the dimension tables. Use dimension tables for filtering and the fact table for display to ensure consistency.\n\n---\n\n## Join Patterns\n**Standard star schema joins:** Always join fact to dimensions on surrogate keys (customer_key, site_key, date_key). Never join on business keys (customer_id, site_id) as surrogate keys are indexed and optimized.\n**No dimension-to-dimension joins:** Never join dim_customer to dim_site directly. All paths must go through the fact table. To find all sites for a customer, join fact to dim_site filtering on customer_key.\n**KPI table joins:** customer_daily_kpi_gold and region_daily_kpi_gold are already denormalized with key dimension attributes. Join to dim_date for additional calendar attributes only. Do not join to dim_customer or dim_site unless you need attributes not present in the KPI tables.\n\n---\n\n## Metric Calculation Guidelines\n**False alarm rate:** Pre-calculated in all tables as false_alarm_count / alarm_events_count. If recalculating, always check for alarm_events_count = 0 and return NULL instead of dividing by zero.\n**Support case rate:** Pre-calculated as support_cases_count / alarm_events_count. Same zero-division protection applies.\n**Service hours:** Pre-calculated as service_minutes / 60. Already present in all tables. Use service_hours for display, service_minutes for precise calculations.\n**Risk score aggregation:** Use AVG(risk_score) when aggregating across sites or days. Do not SUM risk scores. When showing risk at customer or region level, use the average across all child entities.\n**Risk band priority:** When aggregating, count the number of sites or days in each risk_band category. Do not attempt to \"average\" risk bands. Show distribution: \"Customer X has 3 Critical sites, 5 High sites, 2 Medium sites.\"\n\n---\n\n## Date Handling\n**Date column limitation:** dim_date_gold does not have a native date-type column. It has year, month, and day as separate integers. For date arithmetic or date-based filtering, construct dates using DATEFROMPARTS(year, month, day) or filter on year/month/day components separately.\n**Current date reference:** Today is 2026-05-29. \"This month\" means May 2026 (year = 2026, month = 5). \"Last 30 days\" means 2026-04-29 to 2026-05-29. \"This week\" means 2026-05-22 to 2026-05-29 (Mon-Sun).\n**Weekend analysis:** Use is_weekend flag (1 = weekend, 0 = weekday) from dim_date_gold or fact table for day-of-week analysis. Useful for identifying weekend vs. weekday patterns in alarms or service cases.\n\n---\n\n## Schema Evolution Notes\n**Stable columns (safe to use):** All surrogate keys (customer_key, site_key, date_key, fact_id), all metric counts (alarm_events_count, false_alarm_count, support_cases_count, service_minutes), risk_score, risk_band. These columns are guaranteed stable.\n**Derived columns (may change calculation):** false_alarm_rate, support_case_rate, service_hours. These are currently calculated as described but may be refined. Always validate calculation logic matches current definitions.\n**Dimension attributes (may expand):** customer_name, segment, sales_region, site_name, country_code. Additional attributes may be added to dimension tables over time. Do not assume these are exhaustive lists.\n\n---\n\n## Query Templates\n**Customer summary (last 30 days):**\nSELECT customer_name, sales_region, SUM(alarm_events_count) AS total_alarms, SUM(false_alarm_count) AS false_alarms, AVG(false_alarm_rate) AS avg_false_alarm_rate, AVG(avg_risk_score) AS avg_risk FROM customer_daily_kpi_gold WHERE year = 2026 AND month >= 4 AND NOT (year = 2026 AND month = 4 AND day < 29) GROUP BY customer_name, sales_region ORDER BY avg_risk DESC;\n**Regional comparison (this month):**\nSELECT sales_region, SUM(alarm_events_count) AS total_alarms, SUM(support_cases_count) AS total_support, AVG(avg_risk_score) AS avg_risk, SUM(customers) AS customer_count, SUM(sites) AS site_count FROM region_daily_kpi_gold WHERE year = 2026 AND month = 5 GROUP BY sales_region ORDER BY avg_risk DESC;\n**Site-level drill-down (specific customer, last 7 days):**\nSELECT s.site_name, f.country_code, SUM(f.alarm_events_count) AS total_alarms, AVG(f.risk_score) AS avg_risk, MAX(f.risk_band) AS max_risk_band FROM fact_customer_site_daily_gold f JOIN dim_site_gold s ON f.site_key = s.site_key WHERE f.customer_id = '025' AND f.year = 2026 AND f.month = 5 AND f.day >= 22 GROUP BY s.site_name, f.country_code ORDER BY avg_risk DESC;\n\n---\n\n## Special Considerations\n**Active vs. inactive customers:** Use is_active_customer flag from dim_customer_gold to filter. Default to is_active_customer = 1 unless historical analysis is requested. Inactive customers may still have historical data in the fact table.\n**Cross-region analysis:** When comparing regions, always normalize by customer count or site count. Use region_daily_kpi_gold which includes these cardinality counts. Avoid comparing raw alarm counts across regions with different numbers of customers.\n**Time zone:** All timestamps and dates are in UTC. Date grain is calendar day in UTC, not local time. Weekend detection uses UTC day-of-week. If user asks about \"today\", use 2026-05-29 UTC regardless of their local time zone.\n\n---\n\n## When to Recommend External Tools\nIf the user asks for predictive analytics, forecasting, or \"what will happen\", respond that this lakehouse contains historical and current data only. Recommend using Azure Machine Learning or Fabric Data Science for predictive models.\nIf the user asks for real-time streaming data or sub-daily grain, respond that this lakehouse is batch-updated daily. Recommend checking real-time monitoring systems or event streams for intraday updates.\nIf the user asks for data older than 2 years, warn that query performance may degrade and recommend using archived datasets or summarized historical reports for long-term trend analysis.",
+  "displayName": "lh_c360_dev_wus_gold_01",
+  "type": "lakehouse_tables",
+  "userDescription": "# Customer 360 Gold Layer — Contoso Operational Analytics\n\nThis lakehouse contains curated, business-ready data for operational risk analysis, service efficiency monitoring, and customer health assessment across Contoso's European customer portfolio.\n\n## Data Model\nStar schema optimized for analytical queries with three grain levels:\n- **Detail grain:** customer-site-date (`fact_customer_site_daily_gold`)\n- **Customer grain:** customer-date aggregates (`customer_daily_kpi_gold`)\n- **Regional grain:** region-date aggregates (`region_daily_kpi_gold`)\n\n## Dimensions\nCustomer attributes (segment, region, active status), site locations (country, parent customer), and calendar attributes (year, month, day, weekend flag).\n\n## Key Metrics\nAlarm events, false alarm rates, support case volumes and rates, service time allocation, and risk scoring (0–1 scale with categorical bands: Critical, High, Medium, Low).\n\n## Use Cases\n- Identify high-risk customers and sites requiring immediate attention\n- Track operational efficiency through false alarm and support case rate trends\n- Perform root cause analysis by drilling from regional trends to specific site-level issues\n- Compare performance across regions, customer segments, and time periods\n\n## Data Freshness\nDaily batch updates. Historical data available from January 2025. Covers 60 customers and 180 sites across multiple regions.\n\n## Query Optimization\nPre-aggregated KPI tables enable fast customer and regional summaries. Use the detail fact table only for site-level drill-down to maximize performance.",
+  "metadata": {},
+  "elements": [
+    {
+      "id": "4666dfbd-501c-493d-8736-81b6573793ff",
+      "is_selected": false,
+      "display_name": "Schemas",
+      "type": "schema_grouping",
+      "description": null,
+      "children": [
+        {
+          "id": "37e8c3c5-4de7-48dc-9435-98a391ac9263",
+          "is_selected": false,
+          "display_name": "dbo",
+          "type": "lakehouse_tables.schema",
+          "description": null,
+          "children": [
+            {
+              "id": "2731da6d-4899-4168-aef7-1bd79a5eb673",
+              "is_selected": false,
+              "display_name": "Tables",
+              "type": "table_grouping",
+              "description": null,
+              "children": [
+                {
+                  "id": "e231aceb-1728-4751-a943-16b15b488b16",
+                  "is_selected": true,
+                  "display_name": "dim_customer_gold",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "10951f6e-9179-480e-a917-09cc7d2e02b1",
+                      "is_selected": true,
+                      "display_name": "customer_key",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b47cb012-e64c-493a-bc09-16f506990bb5",
+                      "is_selected": true,
+                      "display_name": "customer_id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6b3a1681-0388-48fe-98f6-0b295944f911",
+                      "is_selected": true,
+                      "display_name": "customer_name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c5418ab1-8da1-48e7-9451-bba20884e0ad",
+                      "is_selected": true,
+                      "display_name": "segment",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c7d7682a-51e0-4259-a68b-b1fff0ecae55",
+                      "is_selected": true,
+                      "display_name": "sales_region",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9b58ee4b-61d6-493c-8ee8-8618a8f63a03",
+                      "is_selected": true,
+                      "display_name": "is_active_customer",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bit",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "5f21021d-8325-4a02-8437-71d39ed93e0f",
+                  "is_selected": true,
+                  "display_name": "dim_date_gold",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "8272dc74-cc16-4893-a6fb-d22cb585d43f",
+                      "is_selected": true,
+                      "display_name": "date_key",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "915359eb-bc68-4bb7-9fc0-51c9331355d0",
+                      "is_selected": true,
+                      "display_name": "year",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2da64cbc-4136-4e00-aa0e-4fd135c91fe6",
+                      "is_selected": true,
+                      "display_name": "month",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "1659b9f1-0084-4037-b209-dbd8278e4617",
+                      "is_selected": true,
+                      "display_name": "day",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9ae83f69-945b-4ceb-945c-117be8a0057e",
+                      "is_selected": true,
+                      "display_name": "is_weekend",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bit",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "c9d6e1df-f3bc-40c6-9184-8405723b9d2b",
+                  "is_selected": true,
+                  "display_name": "customer_daily_kpi_gold",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "71a2bdde-4cb4-4b1d-9aa6-4c7cbf3664e5",
+                      "is_selected": true,
+                      "display_name": "year",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "4bbdadc8-2f70-4731-89fd-4c8266867279",
+                      "is_selected": true,
+                      "display_name": "month",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ecbdfc42-efc0-4b5e-bbb5-c52d6441c939",
+                      "is_selected": true,
+                      "display_name": "customer_key",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b2d3c6d2-5841-4e43-a7dc-342acf5511c2",
+                      "is_selected": true,
+                      "display_name": "customer_id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f8245686-1565-4cb1-9a23-671b7edbdcbc",
+                      "is_selected": true,
+                      "display_name": "customer_name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "446767a9-f7e9-4895-85e8-1c2928c7ca11",
+                      "is_selected": true,
+                      "display_name": "segment",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "3f037582-4c48-42fc-af5b-15cb2ade84ca",
+                      "is_selected": true,
+                      "display_name": "sales_region",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d43a4976-16e1-4f19-beaa-23edda720388",
+                      "is_selected": true,
+                      "display_name": "alarm_events_count",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9e117b9f-e948-4851-9de2-3b3dc35e1566",
+                      "is_selected": true,
+                      "display_name": "support_cases_count",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "169fb233-8b55-4aba-bb2f-d9c815970628",
+                      "is_selected": true,
+                      "display_name": "false_alarm_count",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "03f2dd04-124f-47b5-bfe4-58a1ac3905f8",
+                      "is_selected": true,
+                      "display_name": "service_minutes",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6f80c071-e133-43c5-b6c0-a78b7fcf26df",
+                      "is_selected": true,
+                      "display_name": "avg_risk_score",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "aaf48714-c437-4396-9f70-0481c4e791d3",
+                      "is_selected": true,
+                      "display_name": "active_sites",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "183d8f8e-97da-4542-bca9-0e4c29fa95a0",
+                      "is_selected": true,
+                      "display_name": "false_alarm_rate",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5b7c38ed-4a78-4dbc-989f-997cb2f59d36",
+                      "is_selected": true,
+                      "display_name": "service_hours",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "45648daf-15b4-427b-a0cc-87a782b3f913",
+                  "is_selected": true,
+                  "display_name": "region_daily_kpi_gold",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "0ecdb8a2-40e3-4fbb-a238-a3f708333930",
+                      "is_selected": true,
+                      "display_name": "year",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2c083eea-6c30-4741-9244-8f223e258083",
+                      "is_selected": true,
+                      "display_name": "month",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d10c77e8-95db-40b5-9373-1ec3881e812a",
+                      "is_selected": true,
+                      "display_name": "sales_region",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b354cbc7-c8c7-46c9-8463-6d66432cc2ad",
+                      "is_selected": true,
+                      "display_name": "alarm_events_count",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "09b99de0-d814-4e8c-9ea2-fb251ee2cf4c",
+                      "is_selected": true,
+                      "display_name": "support_cases_count",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "850d2b99-ced9-4303-a49b-a889f19ed561",
+                      "is_selected": true,
+                      "display_name": "false_alarm_count",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2ca5d1db-18c6-410d-a5bc-189ba536dc59",
+                      "is_selected": true,
+                      "display_name": "service_minutes",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "e718e921-56c6-4cbc-8668-5232d85fdaec",
+                      "is_selected": true,
+                      "display_name": "avg_risk_score",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a56bb495-6f40-47b2-91f6-8718de8fc8e9",
+                      "is_selected": true,
+                      "display_name": "customers",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d0659cc6-dfb5-4dee-9dcc-662cedc778ff",
+                      "is_selected": true,
+                      "display_name": "sites",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8a298307-483b-4e04-9d5d-7d237bda418e",
+                      "is_selected": true,
+                      "display_name": "false_alarm_rate",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2ec8d829-1512-4b33-a5e3-89c4ff6a7204",
+                      "is_selected": true,
+                      "display_name": "service_hours",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "3d5b1c09-9da0-44c8-ac1c-2963dcb19467",
+                  "is_selected": true,
+                  "display_name": "dim_site_gold",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "54998f0f-8154-4ea3-9faa-df9cde7c05fa",
+                      "is_selected": true,
+                      "display_name": "site_key",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "e564324d-e699-42e4-9476-37fd6604bcbf",
+                      "is_selected": true,
+                      "display_name": "site_id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "3b28c726-c4ac-4123-b290-51474f3dac9f",
+                      "is_selected": true,
+                      "display_name": "customer_key",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "bef4e79f-df1f-44f1-95f7-95c609fa26f0",
+                      "is_selected": true,
+                      "display_name": "customer_id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "026948c8-4f3d-4e2b-bc43-2e1b9acc8ee5",
+                      "is_selected": true,
+                      "display_name": "site_name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8c0677c9-7906-4e4e-b09b-632452fd6dfa",
+                      "is_selected": true,
+                      "display_name": "country_code",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "b0873d76-8827-4528-a568-f09eb372f417",
+                  "is_selected": true,
+                  "display_name": "fact_customer_site_daily_gold",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "07671dbc-f6a6-4ff1-96b3-f031f6246528",
+                      "is_selected": true,
+                      "display_name": "date_key",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8b016546-95b1-422f-8ad8-b82c029d5def",
+                      "is_selected": true,
+                      "display_name": "site_key",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "fbc33fdb-0ca9-49a4-89f1-4c53db447f11",
+                      "is_selected": true,
+                      "display_name": "customer_key",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "04f0b8cb-0598-4a43-b91f-e00c10ea96c4",
+                      "is_selected": true,
+                      "display_name": "fact_id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "0f85bfb4-afae-489f-88f0-69a175a7cb05",
+                      "is_selected": true,
+                      "display_name": "alarm_events_count",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5893fd5a-2a6a-479f-952c-be5d7aeef10e",
+                      "is_selected": true,
+                      "display_name": "support_cases_count",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "319ced46-87cd-44f0-88b4-24155a0f3cfa",
+                      "is_selected": true,
+                      "display_name": "false_alarm_count",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "0b3f5a32-9bfd-48c4-a150-3d0e2d024d3a",
+                      "is_selected": true,
+                      "display_name": "service_minutes",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "fcf97278-3bd5-4eb4-8e8d-64e5a3f6d403",
+                      "is_selected": true,
+                      "display_name": "risk_score",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f78b1420-7dcd-44ca-892c-b6abfa7b19b2",
+                      "is_selected": true,
+                      "display_name": "customer_id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "daeacd6f-8a38-4772-9e1b-05fdf6bb50d0",
+                      "is_selected": true,
+                      "display_name": "customer_name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "14057291-55cc-403e-a76f-bb21e8e79101",
+                      "is_selected": true,
+                      "display_name": "segment",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5000f7bb-eda3-4ba2-b1ef-0aa6af2e7937",
+                      "is_selected": true,
+                      "display_name": "sales_region",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c78d2bb1-fe61-4473-878e-ecbb18da679a",
+                      "is_selected": true,
+                      "display_name": "is_active_customer",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bit",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a30b6ad6-c007-4650-8df1-a9db468f726d",
+                      "is_selected": true,
+                      "display_name": "site_id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "00423167-a615-4564-a5a2-e9067c115929",
+                      "is_selected": true,
+                      "display_name": "site_name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6a90b11c-f8f7-4fe7-9550-32436fcad731",
+                      "is_selected": true,
+                      "display_name": "country_code",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a322642e-fddc-4dc2-a890-e3aedd9c890d",
+                      "is_selected": true,
+                      "display_name": "year",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b8b41921-fe64-4fbc-970a-5631ff6e5a27",
+                      "is_selected": true,
+                      "display_name": "month",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6a69064e-29d8-4fbf-aed0-62ba57337e1f",
+                      "is_selected": true,
+                      "display_name": "day",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "78f35505-b88e-4117-9335-e7f8baa285f7",
+                      "is_selected": true,
+                      "display_name": "is_weekend",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bit",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "12082925-4416-4035-a6b7-83a3239c2e97",
+                      "is_selected": true,
+                      "display_name": "false_alarm_rate",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "068d50eb-2332-4d3f-be7d-ba3fb2167f95",
+                      "is_selected": true,
+                      "display_name": "support_case_rate",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "24995f29-81e7-4294-9781-dfe6424b22e6",
+                      "is_selected": true,
+                      "display_name": "service_hours",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6d54ac12-598c-4903-8f1c-e8cdc853eae7",
+                      "is_selected": true,
+                      "display_name": "risk_band",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "696cd32b-0046-4df6-8d4c-35ddad8000ec",
+              "is_selected": false,
+              "display_name": "Views",
+              "type": "view_grouping",
+              "description": null,
+              "children": [
+                {
+                  "id": "87506f5f-f872-4553-aa6d-12356a8e90ad",
+                  "is_selected": false,
+                  "display_name": "v_test_data_agent",
+                  "type": "lakehouse_tables.view",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "b31d5698-abc3-48ce-bf28-0f14a6081cb0",
+                      "is_selected": true,
+                      "display_name": "customer_key",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "bfc82437-7b29-4fe6-965a-ea0193356f7d",
+                      "is_selected": true,
+                      "display_name": "customer_name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "eedfcae3-506e-45d8-833e-675840d9b210",
+                      "is_selected": true,
+                      "display_name": "sales_region",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

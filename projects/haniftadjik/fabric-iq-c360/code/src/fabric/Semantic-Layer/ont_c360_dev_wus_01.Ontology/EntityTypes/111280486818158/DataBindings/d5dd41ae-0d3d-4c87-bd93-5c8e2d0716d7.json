@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "d5dd41ae-0d3d-4c87-bd93-5c8e2d0716d7",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "country_code",
+        "targetPropertyId": "2626822438696091690"
+      },
+      {
+        "sourceColumnName": "customer_id",
+        "targetPropertyId": "2626822438117615131"
+      },
+      {
+        "sourceColumnName": "customer_key",
+        "targetPropertyId": "2626822438621931406"
+      },
+      {
+        "sourceColumnName": "site_id",
+        "targetPropertyId": "2626822441837507993"
+      },
+      {
+        "sourceColumnName": "site_key",
+        "targetPropertyId": "2626822438944094971"
+      },
+      {
+        "sourceColumnName": "site_name",
+        "targetPropertyId": "2626822441022843528"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "00000000-0000-0000-0000-000000000000",
+      "itemId": "cc93c5a7-928d-a41d-447c-8ca97c9ab4dd",
+      "sourceTableName": "dim_site_gold",
+      "sourceSchema": null
+    }
+  }
+}
