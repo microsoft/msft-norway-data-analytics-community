@@ -8,7 +8,7 @@
 
 This repository serves as a centralized hub for Microsoft Norway's Data and Analytics Solution Engineers and Cloud Solution Architects to:
 
-- **Share** production-ready projects, demos, and solutions
+- **Share** reusable projects, demos, and solutions with clearly stated readiness and limitations
 - **Collaborate** on data and analytics initiatives across customers and engagements
 - **Reuse** proven architectural patterns, templates, and best practices
 - **Document** learnings from field implementations across Microsoft Fabric, Azure Data Platform, and AI workloads
@@ -24,6 +24,34 @@ This repository serves as a centralized hub for Microsoft Norway's Data and Anal
 
 ---
 
+## Demo catalogue
+
+**Project owner and repository maintainer: Hanif Tadjik (Hanifff), haniftadjik@microsoft.com.**
+
+These six examples use synthetic data and are **demonstrations, not production-ready or
+supported Microsoft products**. Start with each project's README for architecture,
+permissions, setup, deployment, costs, cleanup and known limitations.
+
+| Demo | Workload and example | Setup and details | Original source |
+| --- | --- | --- | --- |
+| Fabric IQ operations | Planning, maintenance and procurement models, data agents, streaming telemetry and an Operations Hub Fabric App | [Project README](projects/haniftadjik/fabric-iq-samples/README.md) | [Public repo](https://github.com/Hanifff/fabric-iq-samples) |
+| Agentic SAP ingestion | Copilot and Fabric MCP building metadata-driven ingestion pipelines with synthetic SAP extracts | [Project README](projects/haniftadjik/fabric-agentic-sap-ingestion/README.md) | [Public repo](https://github.com/Hanifff/fabric-agentic-sap-ingestion) |
+| AI features in Azure databases | Cosmos DB hybrid/vector search, PostgreSQL AI and graph queries, with a runnable demo app | [Project README](projects/haniftadjik/ai-features-in-azure-databases/README.md) | [Public repo](https://github.com/Hanifff/ai-features-in-azure-databases) |
+| Azure SQL authorization | Entra-group-driven row-level access, SQL tests and optional REST/GraphQL APIs with API Management | [Project README](projects/haniftadjik/azure-sql-rls-entra-groups/README.md) | [Public repo](https://github.com/Hanifff/azure-sql-rls-entra-groups) |
+| Fabric IQ Customer 360 | Compare data-agent reasoning with and without ontology on the same fictional customer data | [Project README](projects/haniftadjik/fabric-iq-c360/README.md) | [Public repo](https://github.com/Hanifff/fabric-iq-c360) |
+| Databricks Unity Catalog to Fabric | Governed data sharing, private-network prerequisites, sample data and deployment helpers | [Project README](projects/haniftadjik/databricks-uc-to-fabric/README.md) | [Public repo](https://github.com/Hanifff/databricks-uc-to-fabric) |
+
+Each project keeps its runnable tree under `code/`. Run commands from the documented
+project directory; do not run all demos from the repository root. Deployment scripts
+can create billable resources or replace sample data. Review their scope first.
+Technical READMEs and required setup guides are included; blogs, presentations and
+personal delivery documents are not.
+
+Source provenance and license notices are retained per project. The repository's MIT
+license does not replace the BSD or other license notices within imported samples.
+
+---
+
 ## 📂 Repository Structure
 
 To maintain organization and prevent conflicts as this repository grows, please follow this strict directory structure:
@@ -33,7 +61,7 @@ msft-norway-data-analytics-community/
 │
 ├── README.md (this file)
 ├── SECURITY.md
-├── CONTRIBUTING.md (guidelines - will be created)
+├── CONTRIBUTING.md
 │
 ├── projects/
 │   ├── [project-owner]/
@@ -157,13 +185,17 @@ Detailed policy and instructions:
 ### **Branch Strategy**
 
 ```
-main (protected) - production-ready content only
+main - reviewed content with explicit demo/production-readiness labels
 ├── Pull Request Reviews Required
 └── All changes must include updated documentation
 
 develop - stable development branch
 └── Feature branches merge here before main
 ```
+
+`develop` is not currently provisioned. Until it exists, open feature-branch pull
+requests against `main`; the review requirements still apply. The diagram describes
+the intended workflow, not confirmation that GitHub branch protection is enabled.
 
 ### **Commit Message Convention**
 
@@ -284,9 +316,9 @@ docs: shared-resources - updated deployment guide
 
 ## 📞 Repository Maintainers
 
-- **Overall Governance**: [Primary Maintainer Name & Email]
-- **Template Oversight**: [Template Maintainer Name & Email]
-- **Security Review**: [Security Lead Name & Email]
+- **Sole project maintainer**: Hanif Tadjik ([Hanifff](https://github.com/Hanifff)) — haniftadjik@microsoft.com
+- Microsoft organization administrators and required service accounts retain their
+  organization-level authority; this designation does not change those permissions.
 
 ---
 
@@ -315,5 +347,5 @@ For more information, see the [Code of Conduct FAQ](https://opensource.microsoft
 
 ---
 
-**Last Updated**: April 2026  
+**Last Updated**: December 2026  
 **Version**: 1.0

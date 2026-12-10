@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "6059e747-5e43-41a7-9d66-a72389e74f9b",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "date",
+        "targetPropertyId": "2635995129110562120"
+      },
+      {
+        "sourceColumnName": "date_key",
+        "targetPropertyId": "2635995128946569617"
+      },
+      {
+        "sourceColumnName": "day",
+        "targetPropertyId": "2635995129249754699"
+      },
+      {
+        "sourceColumnName": "is_weekend",
+        "targetPropertyId": "2635995128785133204"
+      },
+      {
+        "sourceColumnName": "month",
+        "targetPropertyId": "2635995129699995226"
+      },
+      {
+        "sourceColumnName": "year",
+        "targetPropertyId": "2635995129050788532"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "00000000-0000-0000-0000-000000000000",
+      "itemId": "cc93c5a7-928d-a41d-447c-8ca97c9ab4dd",
+      "sourceTableName": "dim_date_gold",
+      "sourceSchema": null
+    }
+  }
+}

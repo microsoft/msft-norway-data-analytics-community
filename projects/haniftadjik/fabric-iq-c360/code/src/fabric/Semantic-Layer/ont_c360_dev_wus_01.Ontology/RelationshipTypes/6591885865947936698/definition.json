@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/relationshipType/1.0.0/schema.json",
+  "namespace": "usertypes",
+  "id": "6591885865947936698",
+  "name": "Recorded_At_Site",
+  "namespaceType": "Custom",
+  "source": {
+    "entityTypeId": "50628843905789"
+  },
+  "target": {
+    "entityTypeId": "111280486818158"
+  }
+}

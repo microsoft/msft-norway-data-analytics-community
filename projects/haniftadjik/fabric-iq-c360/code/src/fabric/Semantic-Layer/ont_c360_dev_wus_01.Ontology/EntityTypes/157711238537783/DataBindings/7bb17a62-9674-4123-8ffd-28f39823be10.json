@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "7bb17a62-9674-4123-8ffd-28f39823be10",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "active_sites",
+        "targetPropertyId": "2650473408609577754"
+      },
+      {
+        "sourceColumnName": "alarm_events_count",
+        "targetPropertyId": "2650473409421243915"
+      },
+      {
+        "sourceColumnName": "avg_risk_score",
+        "targetPropertyId": "2650473407195913564"
+      },
+      {
+        "sourceColumnName": "customer_id",
+        "targetPropertyId": "2650473408537661330"
+      },
+      {
+        "sourceColumnName": "customer_key",
+        "targetPropertyId": "2650473406740270099"
+      },
+      {
+        "sourceColumnName": "customer_name",
+        "targetPropertyId": "2650473409604647082"
+      },
+      {
+        "sourceColumnName": "date",
+        "targetPropertyId": "2650473407539987495"
+      },
+      {
+        "sourceColumnName": "date_key",
+        "targetPropertyId": "2691852690490040641"
+      },
+      {
+        "sourceColumnName": "false_alarm_count",
+        "targetPropertyId": "2650473408638972292"
+      },
+      {
+        "sourceColumnName": "false_alarm_rate",
+        "targetPropertyId": "2650473405630662006"
+      },
+      {
+        "sourceColumnName": "month",
+        "targetPropertyId": "2650473409295381157"
+      },
+      {
+        "sourceColumnName": "sales_region",
+        "targetPropertyId": "2650473409481416672"
+      },
+      {
+        "sourceColumnName": "segment",
+        "targetPropertyId": "2650473407083622481"
+      },
+      {
+        "sourceColumnName": "service_hours",
+        "targetPropertyId": "2650473407269869539"
+      },
+      {
+        "sourceColumnName": "service_minutes",
+        "targetPropertyId": "2650473407492659154"
+      },
+      {
+        "sourceColumnName": "support_cases_count",
+        "targetPropertyId": "2650473405821142026"
+      },
+      {
+        "sourceColumnName": "year",
+        "targetPropertyId": "2650473407331248036"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "00000000-0000-0000-0000-000000000000",
+      "itemId": "cc93c5a7-928d-a41d-447c-8ca97c9ab4dd",
+      "sourceTableName": "customer_daily_kpi_gold",
+      "sourceSchema": null
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/contextualization/1.0.0/schema.json",
+  "id": "c07de434-fa9b-4c01-9b6c-0f855e85dc6f",
+  "dataBindingTable": {
+    "workspaceId": "00000000-0000-0000-0000-000000000000",
+    "itemId": "cc93c5a7-928d-a41d-447c-8ca97c9ab4dd",
+    "sourceTableName": "fact_customer_site_daily_gold",
+    "sourceSchema": null,
+    "sourceType": "LakehouseTable"
+  },
+  "sourceKeyRefBindings": [
+    {
+      "sourceColumnName": "customer_key",
+      "targetPropertyId": "2625409123264145340"
+    }
+  ],
+  "targetKeyRefBindings": [
+    {
+      "sourceColumnName": "customer_key",
+      "targetPropertyId": "2638602144314176222"
+    }
+  ]
+}

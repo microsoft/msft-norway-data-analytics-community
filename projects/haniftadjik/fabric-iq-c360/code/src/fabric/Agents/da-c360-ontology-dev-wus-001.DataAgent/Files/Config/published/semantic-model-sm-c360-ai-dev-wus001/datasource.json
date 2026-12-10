@@ -1,0 +1,428 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "494a8efa-9af9-ba2c-4b61-743e6cc5e7e3",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "dataSourceInstructions": null,
+  "displayName": "sm-c360-ai-dev-wus001",
+  "type": "semantic_model",
+  "userDescription": null,
+  "metadata": {
+    "csdl_relationships": "[{\"FromTable\":\"fact_customer_site_daily_gold\",\"FromColumn\":\"date_key\",\"ToTable\":\"dim_date_gold\",\"ToColumn\":\"date_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_customer_site_daily_gold\",\"FromColumn\":\"customer_key\",\"ToTable\":\"dim_customer_gold\",\"ToColumn\":\"customer_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"},{\"FromTable\":\"fact_customer_site_daily_gold\",\"FromColumn\":\"site_key\",\"ToTable\":\"dim_site_gold\",\"ToColumn\":\"site_key\",\"IsActive\":true,\"IsBidirectional\":false,\"Cardinality\":\"ManyToOne\"}]"
+  },
+  "elements": [
+    {
+      "id": "30a9d3ab-a979-4f11-9388-48c8912399b3",
+      "is_selected": true,
+      "display_name": "dim_customer_gold",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "349c3377-3808-40b1-b928-7fe4c291665f",
+          "is_selected": true,
+          "display_name": "customer_id",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "852d3ff6-d47d-46bd-a1e7-760bc015b63e",
+          "is_selected": true,
+          "display_name": "customer_name",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "92770336-0517-45e6-9f37-6b392cf0a9c6",
+          "is_selected": true,
+          "display_name": "segment",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e73b7a1f-6920-4aff-a516-5f7dd577e21e",
+          "is_selected": true,
+          "display_name": "sales_region",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "bf06902a-6e40-4399-b6db-11fa5c117311",
+          "is_selected": true,
+          "display_name": "is_active_customer",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5bf58bdc-06e8-4c3d-b685-565aed40e54d",
+          "is_selected": true,
+          "display_name": "customer_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "aeefe919-7bec-4499-bfec-5a6e7b4c9f62",
+      "is_selected": true,
+      "display_name": "dim_date_gold",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "d44e18d1-786e-4b1b-ba60-807d1f7c2650",
+          "is_selected": true,
+          "display_name": "year",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "bd71a93b-ed1c-490c-8062-9e3640275340",
+          "is_selected": true,
+          "display_name": "month",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "dc9cbfd3-02a9-48fe-892e-a887a095915b",
+          "is_selected": true,
+          "display_name": "day",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f55b6b7c-8148-407f-bfdf-4f161a24752c",
+          "is_selected": true,
+          "display_name": "is_weekend",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "14d8dce9-c07e-40b4-89cc-aa40880b7760",
+          "is_selected": true,
+          "display_name": "date_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "196d3d9c-ab7c-4666-b88a-d8f095aa7bb4",
+      "is_selected": true,
+      "display_name": "dim_site_gold",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "f93cf6bd-471f-41c5-8a74-75d90ee2a999",
+          "is_selected": true,
+          "display_name": "site_id",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "94469cf9-2078-49ad-a8f3-a0a7d9e8b9fc",
+          "is_selected": true,
+          "display_name": "customer_id",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f020f1f0-11bc-429c-9350-58afed8b4107",
+          "is_selected": true,
+          "display_name": "site_name",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b3232197-cbf4-4d0e-a846-594d26eebcc5",
+          "is_selected": true,
+          "display_name": "country_code",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a062b440-145a-4db8-b577-6103dc571976",
+          "is_selected": true,
+          "display_name": "site_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "dcc07a98-eb6f-4b08-88de-0e731afa85da",
+          "is_selected": true,
+          "display_name": "customer_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "bc37ac7f-fbdf-4eb9-bea3-7abde83428f4",
+      "is_selected": true,
+      "display_name": "fact_customer_site_daily_gold",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "cd878278-2c92-4ff1-b21e-dc90f03fba50",
+          "is_selected": true,
+          "display_name": "fact_id",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0fbee994-14d4-4af5-b2a4-aec5afa4eca1",
+          "is_selected": true,
+          "display_name": "alarm_events_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "63b856cd-9b1c-43a9-a3b5-2da73e4cfa7d",
+          "is_selected": true,
+          "display_name": "support_cases_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3dd701bc-d818-4901-a256-d1d74b3854ed",
+          "is_selected": true,
+          "display_name": "false_alarm_count",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "441d8f73-7a65-4fad-ab8b-d77e40cc82ed",
+          "is_selected": true,
+          "display_name": "service_minutes",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "7c52b408-f61c-487f-b10d-c9aa4322a5a5",
+          "is_selected": true,
+          "display_name": "risk_score",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "48ff58ae-c4ac-41f2-a16b-06c07c14e3f3",
+          "is_selected": true,
+          "display_name": "customer_id",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "7d3a2f92-3b44-4465-81eb-5fba7c57e14b",
+          "is_selected": true,
+          "display_name": "customer_name",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "24e70a7b-c5dc-4c33-874c-843c0274ab54",
+          "is_selected": true,
+          "display_name": "segment",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "c46604c5-44ec-4de5-862d-964686efe1ee",
+          "is_selected": true,
+          "display_name": "sales_region",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "fac4fcf0-ea3c-4ef7-9df8-558ab7246757",
+          "is_selected": true,
+          "display_name": "is_active_customer",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "26ba1e52-cd97-4157-ab55-f4f992c30ffe",
+          "is_selected": true,
+          "display_name": "site_id",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "245a3ae9-1508-4561-959a-43741cd86a27",
+          "is_selected": true,
+          "display_name": "site_name",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "afb67ad0-528b-4eaa-a542-abf2fedf2ca2",
+          "is_selected": true,
+          "display_name": "country_code",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "18995a43-255e-4ba8-979d-21588b014394",
+          "is_selected": true,
+          "display_name": "year",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5c4ec500-f0ed-40f4-9ad8-06f7d49665a9",
+          "is_selected": true,
+          "display_name": "month",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3d109c16-75cd-42f9-9d9a-a81822de8ffe",
+          "is_selected": true,
+          "display_name": "day",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "61747e74-d01c-462c-ab5c-b9df9e626dc1",
+          "is_selected": true,
+          "display_name": "is_weekend",
+          "type": "semantic_model.column",
+          "data_type": "Boolean",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e6c018d8-737a-4aff-a516-a284e1f46e86",
+          "is_selected": true,
+          "display_name": "false_alarm_rate",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b5010e3b-b654-49cc-b3b3-a0cf9bd57cd2",
+          "is_selected": true,
+          "display_name": "support_case_rate",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "65866c27-24c4-4303-955c-3d510f8aad59",
+          "is_selected": true,
+          "display_name": "service_hours",
+          "type": "semantic_model.column",
+          "data_type": "Double",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3390819b-4501-4ee3-8dae-a9be391e411e",
+          "is_selected": true,
+          "display_name": "risk_band",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "e43594a6-2138-4eaa-8977-5b07a9ffc90c",
+          "is_selected": true,
+          "display_name": "date_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3d4ae337-d529-4568-883f-e29399f186fd",
+          "is_selected": true,
+          "display_name": "site_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "102705f6-d5d5-486f-b32e-6a9dd839f829",
+          "is_selected": true,
+          "display_name": "customer_key",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    }
+  ]
+}

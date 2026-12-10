@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "00-c360-load-sample-data-dev",
+    "description": "Loads the synthetic Silver sample data (data/silver/*.csv) into the Silver Lakehouse as Delta tables."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fdc740f9-3c39-403a-861c-21f0cb85842c"
+  }
+}

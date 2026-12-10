@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/resourceLinks/1.0.0/schema.json",
+  "resourceLinks": [
+    {
+      "type": "PowerBIReport",
+      "workspaceId": "0378f760-dd5e-4349-a9ae-f5ddb88a418e",
+      "itemId": "10a5db1a-4137-450a-a21a-131c27a7a93d"
+    }
+  ]
+}

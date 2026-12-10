@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "sm-c360-ai-dev-wus001",
+    "description": "Customer 360 operational analytics for Contoso monitoring daily alarm events, support cases, false alarms, service delivery, and customer health risk scores across multiple European regions."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "494a8efa-9af9-ba2c-4b61-743e6cc5e7e3"
+  }
+}

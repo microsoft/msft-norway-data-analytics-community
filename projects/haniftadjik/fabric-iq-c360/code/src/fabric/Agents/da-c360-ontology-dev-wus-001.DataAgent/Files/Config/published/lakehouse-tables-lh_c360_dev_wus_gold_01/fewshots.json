@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/fewShots/1.0.0/schema.json",
+  "fewShots": [
+    {
+      "id": "71679517-2345-4244-96a8-d4fd65c729f7",
+      "question": "Show me the top 10 highest risk sites today",
+      "query": "SELECT TOP 10\n        c.customer_name,\n        s.site_name,\n        f.risk_score,\n        f.risk_band\n    FROM [dbo].[fact_customer_site_daily_gold] f\n    JOIN [dbo].[dim_customer_gold] c ON f.customer_key = c.customer_key\n    JOIN [dbo].[dim_site_gold] s ON f.site_key = s.site_key\n    WHERE f.year = 2026 AND f.month = 5 AND f.day = 29\n    ORDER BY f.risk_score DESC;"
+    },
+    {
+      "id": "ed8e7ff3-18cd-4cf4-91c2-611f12b3a4f5",
+      "question": "Which customers have the worst false alarm rates this month?",
+      "query": "SELECT TOP 10\n        customer_name,\n        sales_region,\n        AVG(false_alarm_rate) AS avg_false_alarm_rate\n    FROM [dbo].[customer_daily_kpi_gold]\n    WHERE year = 2026 AND month = 5\n    GROUP BY customer_name, sales_region\n    ORDER BY avg_false_alarm_rate DESC;"
+    },
+    {
+      "id": "7293fbad-45ce-4539-a85e-523bcd56dc48",
+      "question": "Which sites in Customer 025 had the highest support cases yesterday?",
+      "query": "SELECT \n        s.site_name,\n        f.support_cases_count,\n        f.risk_score\n    FROM [dbo].[fact_customer_site_daily_gold] f\n    JOIN [dbo].[dim_site_gold] s ON f.site_key = s.site_key\n    WHERE f.customer_id = '025'\n      AND f.year = 2026 AND f.month = 5 AND f.day = 28\n    ORDER BY f.support_cases_count DESC;"
+    },
+    {
+      "id": "5703446c-0132-43f8-8c69-893c623534c0",
+      "question": "Show me the monthly trend for Customer 018 over the last 3 months",
+      "query": "SELECT \n        year,\n        month,\n        SUM(alarm_events_count) AS total_alarms\n    FROM [dbo].[customer_daily_kpi_gold]\n    WHERE customer_id = '018'\n      AND year = 2026 AND month IN (3, 4, 5)\n    GROUP BY year, month\n    ORDER BY year, month;"
+    },
+    {
+      "id": "605e17c5-6126-4bce-abc3-91635f57967a",
+      "question": "Compare regional performance for May 2026",
+      "query": "SELECT \n        sales_region,\n        SUM(alarm_events_count) AS total_alarms,\n        AVG(avg_risk_score) AS avg_risk\n    FROM [dbo].[region_daily_kpi_gold]\n    WHERE year = 2026 AND month = 5\n    GROUP BY sales_region\n    ORDER BY avg_risk DESC;"
+    }
+  ]
+}

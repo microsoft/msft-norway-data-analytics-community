@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "4f06250d-1264-4805-ab5d-37a7483c82be",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "alarm_events_count",
+        "targetPropertyId": "2625409126802913581"
+      },
+      {
+        "sourceColumnName": "country_code",
+        "targetPropertyId": "2625409126694979730"
+      },
+      {
+        "sourceColumnName": "customer_id",
+        "targetPropertyId": "2625409126662734160"
+      },
+      {
+        "sourceColumnName": "customer_key",
+        "targetPropertyId": "2625409127110703460"
+      },
+      {
+        "sourceColumnName": "customer_name",
+        "targetPropertyId": "2625409126344504633"
+      },
+      {
+        "sourceColumnName": "date",
+        "targetPropertyId": "2625409126733489121"
+      },
+      {
+        "sourceColumnName": "date_key",
+        "targetPropertyId": "2625409124934285670"
+      },
+      {
+        "sourceColumnName": "day",
+        "targetPropertyId": "2625409126662323064"
+      },
+      {
+        "sourceColumnName": "fact_id",
+        "targetPropertyId": "2625409123264145340"
+      },
+      {
+        "sourceColumnName": "false_alarm_count",
+        "targetPropertyId": "2625409125309977449"
+      },
+      {
+        "sourceColumnName": "false_alarm_rate",
+        "targetPropertyId": "2625409125240585211"
+      },
+      {
+        "sourceColumnName": "is_active_customer",
+        "targetPropertyId": "2625409124641329495"
+      },
+      {
+        "sourceColumnName": "is_weekend",
+        "targetPropertyId": "2625409126102125240"
+      },
+      {
+        "sourceColumnName": "month",
+        "targetPropertyId": "2625409127243462087"
+      },
+      {
+        "sourceColumnName": "risk_band",
+        "targetPropertyId": "2625409125390268281"
+      },
+      {
+        "sourceColumnName": "risk_score",
+        "targetPropertyId": "2625409125926580644"
+      },
+      {
+        "sourceColumnName": "sales_region",
+        "targetPropertyId": "2625409123540768234"
+      },
+      {
+        "sourceColumnName": "segment",
+        "targetPropertyId": "2625409124819094690"
+      },
+      {
+        "sourceColumnName": "service_hours",
+        "targetPropertyId": "2625409127301157170"
+      },
+      {
+        "sourceColumnName": "service_minutes",
+        "targetPropertyId": "2625409123204041434"
+      },
+      {
+        "sourceColumnName": "site_id",
+        "targetPropertyId": "2625409124223914903"
+      },
+      {
+        "sourceColumnName": "site_key",
+        "targetPropertyId": "2625409126828529860"
+      },
+      {
+        "sourceColumnName": "site_name",
+        "targetPropertyId": "2625409123407728932"
+      },
+      {
+        "sourceColumnName": "support_case_rate",
+        "targetPropertyId": "2625409125714740662"
+      },
+      {
+        "sourceColumnName": "support_cases_count",
+        "targetPropertyId": "2625409125862962735"
+      },
+      {
+        "sourceColumnName": "year",
+        "targetPropertyId": "2625409125759229276"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "00000000-0000-0000-0000-000000000000",
+      "itemId": "cc93c5a7-928d-a41d-447c-8ca97c9ab4dd",
+      "sourceTableName": "fact_customer_site_daily_gold",
+      "sourceSchema": null
+    }
+  }
+}

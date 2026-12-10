@@ -1,0 +1,12 @@
+relationship db676dba-b867-afe4-bda8-d417ec042558
+	fromColumn: fact_customer_site_daily_gold.date_key
+	toColumn: dim_date_gold.date_key
+
+relationship f1264e3e-68cf-1245-b211-e83046ccac10
+	fromColumn: fact_customer_site_daily_gold.customer_key
+	toColumn: dim_customer_gold.customer_key
+
+relationship 99bb16fc-bdcc-71fd-60c1-e1833fd2c1d0
+	fromColumn: fact_customer_site_daily_gold.site_key
+	toColumn: dim_site_gold.site_key
+

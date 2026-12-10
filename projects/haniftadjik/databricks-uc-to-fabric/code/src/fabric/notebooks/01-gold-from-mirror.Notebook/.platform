@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "01-gold-from-mirror"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dbe76114-981d-46b7-80be-c38f41e00c0d"
+  }
+}

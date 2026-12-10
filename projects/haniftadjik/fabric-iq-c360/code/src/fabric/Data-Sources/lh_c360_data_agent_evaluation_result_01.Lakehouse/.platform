@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "lh_c360_data_agent_evaluation_result_01"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "70f2f43e-2b78-bdcf-4f8a-72209e6eacfe"
+  }
+}

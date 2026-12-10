@@ -1,0 +1,47 @@
+# Policy-Weaver configuration — EXAMPLE.
+#
+# Copy to `policy-weaver-config.yaml` (git-ignored) and fill in your own IDs.
+# Policy-Weaver reads the applied Unity Catalog grants + row/column policies and
+# rebuilds them as Fabric OneLake data-access roles on the mirrored item.
+#
+# See docs/PREREQUISITES.md for how to obtain each value.
+
+keyvault:
+  use_key_vault: false        # set true to read the SP secret / DBX token from Key Vault
+
+fabric:
+  mirror_id: <fabric-mirrored-catalog-item-id>
+  mirror_name: <your-catalog-name>
+  workspace_id: <fabric-workspace-id>
+  tenant_id: <entra-tenant-id>
+  fabric_role_suffix: PW
+  delete_default_reader_role: false
+  policy_mapping: role_based
+
+constraints:
+  columns:
+    columnlevelsecurity: true
+    fallback: deny
+  rows:
+    rowlevelsecurity: true
+    fallback: deny
+
+service_principal:
+  client_id: <mirroring-sp-client-id>
+  client_secret: <mirroring-sp-client-secret>
+  tenant_id: <entra-tenant-id>
+
+source:
+  name: <your-catalog-name>
+  schemas:
+    - name: <your-schema-name>       # e.g. the SCHEMA you passed to deploy.sh
+      tables:
+        - operations_flat
+        - cost_ledger_flat
+
+type: UNITY_CATALOG
+
+databricks:
+  workspace_url: https://<your-workspace>.azuredatabricks.net/
+  account_id: <databricks-account-id>
+  account_api_token: <databricks-account-oauth-token>

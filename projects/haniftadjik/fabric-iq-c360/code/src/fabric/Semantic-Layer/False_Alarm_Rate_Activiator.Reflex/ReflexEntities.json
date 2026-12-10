@@ -1,0 +1,293 @@
+[
+  {
+    "uniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209",
+    "payload": {
+      "name": "DailyActivity",
+      "description": "Container Description",
+      "type": "digitalTwinBuilder"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "10880a9e-ed3d-46ef-aabe-1a2f09c4866b",
+    "payload": {
+      "name": "DailyActivity event",
+      "runSettings": {
+        "executionIntervalInSeconds": 86400
+      },
+      "query": {
+        "queryString": "{\"entitySelector\":{\"queryType\":\"GQL\",\"query\":\"MATCH (node_DailyActivity:`DailyActivity`) RETURN node_DailyActivity.`fact_id` AS `fact_id`, node_DailyActivity.`alarm_events_count` AS `alarm_events_count`, node_DailyActivity.`country_code` AS `country_code`, node_DailyActivity.`customer_id` AS `customer_id`, node_DailyActivity.`customer_key` AS `customer_key`, node_DailyActivity.`customer_name` AS `customer_name`, node_DailyActivity.`date` AS `date`, node_DailyActivity.`date_key` AS `date_key`, node_DailyActivity.`day` AS `day`, node_DailyActivity.`false_alarm_count` AS `false_alarm_count`, node_DailyActivity.`false_alarm_rate` AS `false_alarm_rate`, node_DailyActivity.`is_active_customer` AS `is_active_customer`, node_DailyActivity.`is_weekend` AS `is_weekend`, node_DailyActivity.`month` AS `month`, node_DailyActivity.`risk_band` AS `risk_band`, node_DailyActivity.`risk_score` AS `risk_score`, node_DailyActivity.`sales_region` AS `sales_region`, node_DailyActivity.`segment` AS `segment`, node_DailyActivity.`service_hours` AS `service_hours`, node_DailyActivity.`service_minutes` AS `service_minutes`, node_DailyActivity.`site_id` AS `site_id`, node_DailyActivity.`site_key` AS `site_key`, node_DailyActivity.`site_name` AS `site_name`, node_DailyActivity.`support_case_rate` AS `support_case_rate`, node_DailyActivity.`support_cases_count` AS `support_cases_count`, node_DailyActivity.`year` AS `year`\"}}",
+        "compositeKey": {
+          "name": "fact_id",
+          "keys": [
+            "fact_id"
+          ]
+        }
+      },
+      "connection": {
+        "itemId": "c78dc648-7cc8-8bf6-4865-54992de1e269",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemType": "DigitalTwinBuilder"
+      },
+      "metadata": {
+        "digitalTwinBuilderEntityId": "50628843905789"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      }
+    },
+    "type": "digitalTwinBuilderSource-v1"
+  },
+  {
+    "uniqueIdentifier": "08696dad-a163-431b-9d64-9ec19ad668d9",
+    "payload": {
+      "name": "DailyActivity event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"eb34354d-9489-4d6d-946a-5fa666bb6243\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"10880a9e-ed3d-46ef-aabe-1a2f09c4866b\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a",
+    "payload": {
+      "name": "fact_id",
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Object"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "b8031c04-602a-4090-904e-d45753c53746",
+    "payload": {
+      "name": "fact_id",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"c6206240-3ae7-4a94-9f4b-4eb9da287a25\",\"name\":\"IdPartStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"IdentityPartAttribute\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "d90c82bf-10e5-45d9-89ad-3306bd727a16",
+    "payload": {
+      "name": "fact_id",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"bd20b8f2-fe51-401c-a769-860e93022407\",\"name\":\"IdStructureStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"b8031c04-602a-4090-904e-d45753c53746\"}],\"kind\":\"AttributeReference\",\"name\":\"idPart\",\"type\":\"complex\"}],\"kind\":\"IdPart\",\"name\":\"IdPart\"}]}],\"templateId\":\"IdentityTupleAttribute\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "1ce17ab9-4c53-488f-a37a-e867a7f06b21",
+    "payload": {
+      "name": "DailyActivity event",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"06f5276d-cd8f-4f39-b109-7691a60aeb6f\",\"name\":\"SplitEventStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"08696dad-a163-431b-9d64-9ec19ad668d9\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"fact_id\"},{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"b8031c04-602a-4090-904e-d45753c53746\"}],\"kind\":\"AttributeReference\",\"name\":\"idPart\",\"type\":\"complex\"}],\"kind\":\"FieldIdMapping\",\"name\":\"FieldIdMapping\"},{\"arguments\":[{\"name\":\"isAuthoritative\",\"type\":\"boolean\",\"value\":true}],\"kind\":\"EventOptions\",\"name\":\"SplitEventOptions\"}]}],\"templateId\":\"SplitEvent\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "113c5379-b44e-4c9b-a569-faf95722aa4d",
+    "payload": {
+      "name": "false_alarm_rate",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"ed0e6821-0505-4423-90ab-b4c912193c05\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"1ce17ab9-4c53-488f-a37a-e867a7f06b21\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"false_alarm_rate\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"633e6367-0a3a-40e2-a1a8-3dd2f946a65a\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "dbdd7d7c-2266-43a7-b9bf-a7f99df3a898",
+    "payload": {
+      "name": "alarm_events_count",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"140495c8-9898-497c-9b3a-3f3b33539f12\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"1ce17ab9-4c53-488f-a37a-e867a7f06b21\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"alarm_events_count\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"08756d70-043f-413b-8759-d75de5e6bdba\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "768ba35e-b918-48e4-95f2-998a7890d3a5",
+    "payload": {
+      "name": "customer_key",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"5e99d928-9207-4a77-9dcf-5a33d02b0c69\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"1ce17ab9-4c53-488f-a37a-e867a7f06b21\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"customer_key\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"6a99fc8f-6b57-4849-b967-77ea02326455\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "0e36f160-8ab0-4a8c-88be-85d4724760aa",
+    "payload": {
+      "name": "customer_name",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"908b805f-8d2e-44b5-a309-cd8636be9bdd\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"1ce17ab9-4c53-488f-a37a-e867a7f06b21\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"customer_name\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"e5db52b8-2b5a-4310-8236-7463015050b5\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "30ded083-e987-4976-a9f9-88df516f25a1",
+    "payload": {
+      "name": "date",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"af27554b-e175-47b0-800b-1c767abe6c40\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"1ce17ab9-4c53-488f-a37a-e867a7f06b21\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"date\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"c928bdbe-38ac-4ac0-95eb-49fcbdcd5a8a\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "d09e9a98-2c99-4f44-af2b-845b39cf2727",
+    "payload": {
+      "name": "false_alarm_count",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"d72fcd11-a76b-4d9b-b57a-4575423e70ee\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"1ce17ab9-4c53-488f-a37a-e867a7f06b21\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"false_alarm_count\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"9481d3d0-78ac-4519-b67b-f55226973cb1\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "fef89e16-d707-4241-92f2-bf4b4d4eb13a",
+    "payload": {
+      "name": "false_alarm_rate",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"965b5bb4-ede9-40f9-86db-85e9f8d65001\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"1ce17ab9-4c53-488f-a37a-e867a7f06b21\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"false_alarm_rate\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"82f97801-a599-4a32-845a-89a880577cb5\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "06940daa-d558-48e4-b0c8-ab0b14e620e7",
+    "payload": {
+      "name": "is_active_customer",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"2645400d-657f-4e20-9ef7-882a263b4cbe\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"1ce17ab9-4c53-488f-a37a-e867a7f06b21\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"is_active_customer\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"001b6baa-b105-4696-a082-af7f65270089\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "90fba4bf-229c-4914-87e9-3958cd5b9ff7",
+    "payload": {
+      "name": "segment",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"steps\":[{\"id\":\"b11df026-db2b-4fbe-babf-47158b3cdbb7\",\"name\":\"EventSelectStep\",\"rows\":[{\"arguments\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"1ce17ab9-4c53-488f-a37a-e867a7f06b21\"}],\"kind\":\"EventReference\",\"name\":\"event\",\"type\":\"complex\"}],\"kind\":\"Event\",\"name\":\"EventSelector\"},{\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"segment\"}],\"kind\":\"EventField\",\"name\":\"EventFieldSelector\"}]},{\"id\":\"fee0cf14-df8c-45d6-b05e-3b669d033d8a\",\"name\":\"EventComputeStep\",\"rows\":[{\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}],\"kind\":\"TypeAssertion\",\"name\":\"TypeAssertion\"}]}],\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.2.6\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "46892146-a7ba-4734-819d-cc2ea3a95b2d",
+    "payload": {
+      "name": "False_Alarm_Rate_Monitor",
+      "parentObject": {
+        "targetUniqueIdentifier": "cf01271c-2772-4180-be2f-ef11af60521a"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "3e772c6c-7087-4518-8a92-1156401cf209"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"AttributeTrigger\",\"templateVersion\":\"1.2.6\",\"steps\":[{\"name\":\"ScalarSelectStep\",\"id\":\"70f86198-078d-46f0-ba7c-fb789c2abdfa\",\"rows\":[{\"name\":\"AttributeSelector\",\"kind\":\"Attribute\",\"arguments\":[{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"113c5379-b44e-4c9b-a569-faf95722aa4d\"}],\"name\":\"attribute\"}]}]},{\"name\":\"ScalarDetectStep\",\"id\":\"c3e1fd55-0a68-4815-906b-199cc1029f7f\",\"rows\":[{\"name\":\"NumberBecomes\",\"kind\":\"NumberBecomes\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"BecomesGreaterThan\"},{\"name\":\"value\",\"type\":\"number\",\"value\":100.0}]},{\"name\":\"OccurrenceOption\",\"kind\":\"EachTime\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"909e9d98-7df3-4faf-94b7-63486dbf2227\",\"rows\":[{\"name\":\"TeamsBinding\",\"kind\":\"TeamsMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"en-us\"},{\"name\":\"recipients\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"alerts@example.com\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Activator alert\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"The condition has been met\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"alarm_events_count\"},{\"kind\":\"AttributeReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"dbdd7d7c-2266-43a7-b9bf-a7f99df3a898\"}],\"name\":\"reference\"}]},{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"customer_key\"},{\"kind\":\"AttributeReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"768ba35e-b918-48e4-95f2-998a7890d3a5\"}],\"name\":\"reference\"}]},{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"customer_name\"},{\"kind\":\"AttributeReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"0e36f160-8ab0-4a8c-88be-85d4724760aa\"}],\"name\":\"reference\"}]},{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"date\"},{\"kind\":\"AttributeReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"30ded083-e987-4976-a9f9-88df516f25a1\"}],\"name\":\"reference\"}]},{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"false_alarm_count\"},{\"kind\":\"AttributeReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"d09e9a98-2c99-4f44-af2b-845b39cf2727\"}],\"name\":\"reference\"}]},{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"false_alarm_rate\"},{\"kind\":\"AttributeReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"fef89e16-d707-4241-92f2-bf4b4d4eb13a\"}],\"name\":\"reference\"}]},{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"is_active_customer\"},{\"kind\":\"AttributeReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"06940daa-d558-48e4-b0c8-ab0b14e620e7\"}],\"name\":\"reference\"}]},{\"kind\":\"NameReferencePair\",\"type\":\"complex\",\"arguments\":[{\"name\":\"name\",\"type\":\"string\",\"value\":\"segment\"},{\"kind\":\"AttributeReference\",\"type\":\"complexReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"90fba4bf-229c-4914-87e9-3958cd5b9ff7\"}],\"name\":\"reference\"}]}]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": true
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

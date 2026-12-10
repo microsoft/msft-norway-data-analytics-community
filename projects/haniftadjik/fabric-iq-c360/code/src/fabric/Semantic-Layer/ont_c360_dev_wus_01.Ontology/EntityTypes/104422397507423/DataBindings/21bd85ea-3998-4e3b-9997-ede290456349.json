@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/dataBinding/1.0.0/schema.json",
+  "id": "21bd85ea-3998-4e3b-9997-ede290456349",
+  "dataBindingConfiguration": {
+    "dataBindingType": "NonTimeSeries",
+    "propertyBindings": [
+      {
+        "sourceColumnName": "customer_id",
+        "targetPropertyId": "2638602141958120675"
+      },
+      {
+        "sourceColumnName": "customer_key",
+        "targetPropertyId": "2638602144314176222"
+      },
+      {
+        "sourceColumnName": "customer_name",
+        "targetPropertyId": "2638602142850077808"
+      },
+      {
+        "sourceColumnName": "is_active_customer",
+        "targetPropertyId": "2638602143356986507"
+      },
+      {
+        "sourceColumnName": "sales_region",
+        "targetPropertyId": "2638602144205806222"
+      },
+      {
+        "sourceColumnName": "segment",
+        "targetPropertyId": "2638602143158624274"
+      }
+    ],
+    "sourceTableProperties": {
+      "sourceType": "LakehouseTable",
+      "workspaceId": "00000000-0000-0000-0000-000000000000",
+      "itemId": "cc93c5a7-928d-a41d-447c-8ca97c9ab4dd",
+      "sourceTableName": "dim_customer_gold",
+      "sourceSchema": null
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/ontology/contextualization/1.0.0/schema.json",
+  "id": "f519e45a-461d-47f9-87ef-019ddd93fb0b",
+  "dataBindingTable": {
+    "workspaceId": "00000000-0000-0000-0000-000000000000",
+    "itemId": "cc93c5a7-928d-a41d-447c-8ca97c9ab4dd",
+    "sourceTableName": "customer_daily_kpi_gold",
+    "sourceSchema": null,
+    "sourceType": "LakehouseTable"
+  },
+  "sourceKeyRefBindings": [
+    {
+      "sourceColumnName": "customer_key",
+      "targetPropertyId": "2650473406740270099"
+    },
+    {
+      "sourceColumnName": "date_key",
+      "targetPropertyId": "2691852690490040641"
+    }
+  ],
+  "targetKeyRefBindings": [
+    {
+      "sourceColumnName": "customer_key",
+      "targetPropertyId": "2638602144314176222"
+    }
+  ]
+}

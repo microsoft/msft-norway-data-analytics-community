@@ -1,0 +1,275 @@
+table fact_customer_site_daily_gold
+	lineageTag: bc37ac7f-fbdf-4eb9-bea3-7abde83428f4
+	sourceLineageTag: [dbo].[fact_customer_site_daily_gold]
+
+	measure FalseAlarmRate =
+			
+			DIVIDE(
+			    SUM(fact_customer_site_daily_gold[false_alarm_count]),
+			    SUM(fact_customer_site_daily_gold[alarm_events_count]),
+			    0
+			) * 100
+		lineageTag: c2f45874-bd80-402d-9ae1-4c6722573e6c
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fact_id
+		dataType: string
+		lineageTag: cd878278-2c92-4ff1-b21e-dc90f03fba50
+		sourceLineageTag: fact_id
+		summarizeBy: none
+		sourceColumn: fact_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column alarm_events_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fbee994-14d4-4af5-b2a4-aec5afa4eca1
+		sourceLineageTag: alarm_events_count
+		summarizeBy: sum
+		sourceColumn: alarm_events_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column support_cases_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 63b856cd-9b1c-43a9-a3b5-2da73e4cfa7d
+		sourceLineageTag: support_cases_count
+		summarizeBy: sum
+		sourceColumn: support_cases_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_alarm_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dd701bc-d818-4901-a256-d1d74b3854ed
+		sourceLineageTag: false_alarm_count
+		summarizeBy: sum
+		sourceColumn: false_alarm_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 441d8f73-7a65-4fad-ab8b-d77e40cc82ed
+		sourceLineageTag: service_minutes
+		summarizeBy: sum
+		sourceColumn: service_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_score
+		dataType: double
+		lineageTag: 7c52b408-f61c-487f-b10d-c9aa4322a5a5
+		sourceLineageTag: risk_score
+		summarizeBy: sum
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column customer_id
+		dataType: string
+		lineageTag: 48ff58ae-c4ac-41f2-a16b-06c07c14e3f3
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 7d3a2f92-3b44-4465-81eb-5fba7c57e14b
+		sourceLineageTag: customer_name
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 24e70a7b-c5dc-4c33-874c-843c0274ab54
+		sourceLineageTag: segment
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_region
+		dataType: string
+		lineageTag: c46604c5-44ec-4de5-862d-964686efe1ee
+		sourceLineageTag: sales_region
+		summarizeBy: none
+		sourceColumn: sales_region
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active_customer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fac4fcf0-ea3c-4ef7-9df8-558ab7246757
+		sourceLineageTag: is_active_customer
+		summarizeBy: none
+		sourceColumn: is_active_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_id
+		dataType: string
+		lineageTag: 26ba1e52-cd97-4157-ab55-f4f992c30ffe
+		sourceLineageTag: site_id
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_name
+		dataType: string
+		lineageTag: 245a3ae9-1508-4561-959a-43741cd86a27
+		sourceLineageTag: site_name
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_code
+		dataType: string
+		lineageTag: afb67ad0-528b-4eaa-a542-abf2fedf2ca2
+		sourceLineageTag: country_code
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 18995a43-255e-4ba8-979d-21588b014394
+		sourceLineageTag: year
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c4ec500-f0ed-40f4-9ad8-06f7d49665a9
+		sourceLineageTag: month
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d109c16-75cd-42f9-9d9a-a81822de8ffe
+		sourceLineageTag: day
+		summarizeBy: sum
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 61747e74-d01c-462c-ab5c-b9df9e626dc1
+		sourceLineageTag: is_weekend
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_alarm_rate
+		dataType: double
+		lineageTag: e6c018d8-737a-4aff-a516-a284e1f46e86
+		sourceLineageTag: false_alarm_rate
+		summarizeBy: sum
+		sourceColumn: false_alarm_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column support_case_rate
+		dataType: double
+		lineageTag: b5010e3b-b654-49cc-b3b3-a0cf9bd57cd2
+		sourceLineageTag: support_case_rate
+		summarizeBy: sum
+		sourceColumn: support_case_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column service_hours
+		dataType: double
+		lineageTag: 65866c27-24c4-4303-955c-3d510f8aad59
+		sourceLineageTag: service_hours
+		summarizeBy: sum
+		sourceColumn: service_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column risk_band
+		dataType: string
+		lineageTag: 3390819b-4501-4ee3-8dae-a9be391e411e
+		sourceLineageTag: risk_band
+		summarizeBy: none
+		sourceColumn: risk_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: string
+		lineageTag: e43594a6-2138-4eaa-8977-5b07a9ffc90c
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column site_key
+		dataType: string
+		lineageTag: 3d4ae337-d529-4568-883f-e29399f186fd
+		sourceLineageTag: site_key
+		summarizeBy: none
+		sourceColumn: site_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: string
+		lineageTag: 102705f6-d5d5-486f-b32e-6a9dd839f829
+		sourceLineageTag: customer_key
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column __index_level_0__
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e90e5c4-568b-4815-953e-f123dc9a251a
+		sourceLineageTag: __index_level_0__
+		summarizeBy: sum
+		sourceColumn: __index_level_0__
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_customer_site_daily_gold = entity
+		mode: directLake
+		source
+			entityName: fact_customer_site_daily_gold
+			expressionSource: 'DirectLake - lh_c360_dev_wus_gold_01'
+
