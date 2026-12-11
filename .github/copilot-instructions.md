@@ -8,18 +8,19 @@ These instructions apply to all Copilot-assisted changes in this repository.
 2. Follow the repository file and folder structure defined in `README.md` and `CONTRIBUTING.md`.
 3. Open a Pull Request for all branch changes.
 4. Ensure a Copilot agent review is requested automatically when a Pull Request is created.
-5. Never push directly to `main` unless you are a GitHub administrator.
+5. Never push directly to `main`. Administrators also merge through a Pull Request.
+6. Commit with the contributor's GitHub noreply address or another email verified on their GitHub account, so commits link to their profile.
 
 ## Pull Request and Branch Rules
 
 - Branch-first workflow is mandatory for all contributors.
 - Pull Requests are mandatory for changes from any non-admin branch.
 - Copilot review must be part of the PR creation flow.
-- Direct pushes to `main` are restricted to GitHub administrators only.
+- Nobody pushes directly to `main`; administrators may bypass review rules only when merging a Pull Request.
 
 ## Maintainer Setup Notes
 
-Repository administrators should configure GitHub branch protection/rulesets and PR review settings to enforce these policies.
+The `protect-main` ruleset enforces these policies on `main`, and `.github/CODEOWNERS` makes the repository administrators the required reviewers.
 
 Reference documentation:
 https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide

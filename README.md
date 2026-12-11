@@ -162,7 +162,8 @@ Link back to CONTRIBUTING.md for collaboration guidelines.
 - Branch-first workflow is mandatory for all contributors.
 - Follow the repository folder structure in this README and `CONTRIBUTING.md`.
 - Every PR must include an automatic Copilot agent review.
-- Direct push to `main` is allowed only for GitHub administrators.
+- Nobody pushes directly to `main`. Administrators can bypass the review rules only
+  when they merge a pull request.
 
 Detailed policy and instructions:
 - `CONTRIBUTING.md`
@@ -194,8 +195,10 @@ develop - stable development branch
 ```
 
 `develop` is not currently provisioned. Until it exists, open feature-branch pull
-requests against `main`; the review requirements still apply. The diagram describes
-the intended workflow, not confirmation that GitHub branch protection is enabled.
+requests against `main`. The `protect-main` ruleset on `main` requires a pull request
+with one approval from the repository administrators (the code owners in
+`.github/CODEOWNERS`), resolved review threads, a Copilot review, clean CodeQL results
+and resolved secret scanning alerts. It also blocks force pushes and deletion.
 
 ### **Commit Message Convention**
 
@@ -307,9 +310,10 @@ docs: shared-resources - updated deployment guide
 
 ## 🤝 Communication & Feedback
 
-- **Questions?** Post in the issues section with `[QUESTION]` tag
-- **Found a bug?** Create an issue with `[BUG]` tag
-- **Have feedback?** Use `[FEEDBACK]` tag
+- **Questions?** Open an issue with the **Question** form (`[QUESTION]` tag)
+- **Found a bug?** Open an issue with the **Bug** form (`[BUG]` tag)
+- **Have feedback?** Open an issue with the **Feedback** form (`[FEEDBACK]` tag)
+- **Found a security vulnerability?** Do not open an issue; follow [SECURITY.md](SECURITY.md)
 - **Want to collaborate?** Reach out to the project owner directly
 
 ---

@@ -1,0 +1,38 @@
+name: Bug
+description: Something in a published demo does not work as documented.
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project folder
+      placeholder: projects/haniftadjik/fabric-iq-samples
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Operating system, Node, Python or .NET version, Azure region, Fabric capacity
+  - type: checkboxes
+    id: no-sensitive-data
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed secrets, tokens, tenant and subscription IDs, and customer data from this issue.
+          required: true
