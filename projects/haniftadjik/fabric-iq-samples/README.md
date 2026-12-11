@@ -1,7 +1,7 @@
 # Fabric IQ: planning, maintenance and procurement
 
 **Owner:** Hanif Tadjik — haniftadjik@microsoft.com  
-**Last updated:** 2026-12-10  
+**Last updated:** 2026-12-11  
 **Status:** Demonstration only; not production-ready or a supported product.
 
 ## Overview and architecture
@@ -150,8 +150,17 @@ My Workspace. Load synthetic app rows through **Approvals → Load sample data**
   lacked the pinned wheels. Python unit/data/template validation remains unverified.
 - No cloud deployment, cloud authentication or agent evaluation was performed.
 
+### Sync validation (2026-12-11)
+
+- Dependency updates clear the Dependabot advisories except two inside the Rayfin 2.0.1
+  CLI: `tar` 8 needs Node 22, and the CLI pins `@azure/msal-node` 5.
+- Operations Hub on Node 20: 29 tests passed, TypeScript check and Vite build passed.
+  The Rayfin CLI starts, regenerates identical function types and still packages zips.
+- With the pinned Python packages the data generator reproduces every table; the
+  synced version changes only three supplier and manufacturer names.
+
 Imported from [Hanifff/fabric-iq-samples](https://github.com/Hanifff/fabric-iq-samples),
-commit `85cf4c7cf7d18afa3cea1299d376313ac417f8c2`. Source licenses and internal
+commit `fef2beaea6c2a20ef885bb0dad75d9d0d05109ab`. Source licenses and internal
 structure are preserved. No blogs, articles, slides, personal delivery notes, Office/PDF
 documents, Git history or dependency caches are part of the import.
 

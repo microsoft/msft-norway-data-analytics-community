@@ -158,9 +158,9 @@ cleanup is complete.
 ## Provenance, license and contribution
 
 - Owner: **Hanif Tadjik** — **haniftadjik@microsoft.com**
-- Last updated: **2026-12-10**
+- Last updated: **2026-12-11**
 - Original public source: <https://github.com/Hanifff/ai-features-in-azure-databases>
-- Imported commit: `10418fa244481f061e508959938911b7eba3f993`
+- Imported commit: `475a27105687d8f3674e6b94501a8c424e3a57ee`
 - All 39 tracked source files are retained beneath `code`, including hidden
   templates, runnable UI, notebook, synthetic data and technical documentation.
   No blogs, presentations, Office/PDF documents, dependencies or caches were imported.

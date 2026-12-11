@@ -146,8 +146,8 @@ deployment runs the first two automatically. Do not execute SQL demo/benchmark
 scripts against production. The import was checked locally; no deployment,
 directory writes, live SQL tests or destruction were performed.
 All six Bash scripts, the UI's inline JavaScript and README links passed local
-syntax/link checks. The smallest build (`sqlrunner`) was attempted but blocked
-because this machine has no .NET SDK; API builds consequently remain unverified.
+syntax/link checks. All three projects build in Release without warnings, and
+`dotnet list package --vulnerable --include-transitive` reports no vulnerable packages.
 
 ## Cleanup
 
@@ -188,9 +188,9 @@ the script can warn rather than fail on group-deletion errors.
 ## Provenance, license and contribution
 
 - Owner: **Hanif Tadjik** — **haniftadjik@microsoft.com**
-- Last updated: **2026-12-10**
+- Last updated: **2026-12-11**
 - Original public source: <https://github.com/Hanifff/azure-sql-rls-entra-groups>
-- Imported commit: `b82ab852dff402ac240b7793d6cc46e0c66a2b37`
+- Imported commit: `c47ebc0f52b59b0895de1c1688eed9c30f020e14`
 - All 45 tracked source files are retained beneath `code`, including source
   license, synthetic SQL data generation, hidden configuration and runnable HTML.
   No blogs, presentations, Office/PDF documents, dependencies or caches were imported.
