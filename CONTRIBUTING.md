@@ -89,12 +89,13 @@ The following rules apply to all contributors and all branches:
 1. Create and work from a branch for every change. Do not commit directly on `main`.
 2. Keep all contributions aligned with the repository folder structure defined in `README.md` and this guide.
 3. Every Pull Request must receive a Copilot agent review automatically when the PR is created.
-4. Direct push to `main` is only allowed for GitHub administrators through repository branch protection/rulesets.
+4. Nobody pushes directly to `main`. Administrators can bypass the review rules only when they merge a pull request.
 
-Repository maintainers should configure and enforce this in GitHub settings:
-- Branch protection or rulesets on `main` with direct pushes blocked for non-admins.
-- Required Pull Request workflow for all non-admin contributors.
-- Automatic Copilot review request for newly created Pull Requests.
+The `protect-main` ruleset enforces this on `main`:
+- Changes arrive through a pull request with one approval from the repository administrators (the code owners in `.github/CODEOWNERS`) and resolved review threads.
+- Copilot reviews every pull request, including drafts.
+- CodeQL results and secret scanning alerts must be clean before merging.
+- Force pushes and deletion of `main` are blocked.
 
 Reference: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide
 
@@ -193,6 +194,7 @@ Every project should have:
 ❌ **Never commit**:
 - Passwords, connection strings, API keys
 - PII data (customer data, email addresses)
+- Real company or customer names in sample data (use fictitious names such as Contoso or Fabrikam)
 - Proprietary company secrets
 - Files larger than 10MB without prior approval
 - .exe, .dll, binary files
@@ -214,7 +216,8 @@ mkdir -p projects/[your-name]/[project-name]/{architecture,code,deployment,docum
 # 3. Create comprehensive README
 # See README template in main README.md
 
-# 4. Commit with proper message
+# 4. Commit with proper message, from your GitHub noreply address or another
+#    email verified on your GitHub account so the commit links to your profile
 git add projects/[your-name]/[project-name]/
 git commit -m "project: [your-name]/[project-name] - brief description"
 
