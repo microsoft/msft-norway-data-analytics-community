@@ -1,0 +1,17 @@
+name: Feedback
+description: Suggest an improvement to a demo or to this repository.
+title: "[FEEDBACK] "
+labels: ["feedback"]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project folder
+      description: Leave empty if the feedback is about the repository.
+      placeholder: projects/haniftadjik/fabric-iq-samples
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback
+    validations:
+      required: true

@@ -1,0 +1,3 @@
+# Repository administrators review every change. The protect-main ruleset
+# requires an approval from them before a pull request can merge.
+* @microsoft/msft-norway-data-analytics-admins
