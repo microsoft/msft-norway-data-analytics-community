@@ -152,15 +152,18 @@ My Workspace. Load synthetic app rows through **Approvals → Load sample data**
 
 ### Sync validation (2026-12-11)
 
-- Dependency updates clear the Dependabot advisories except two inside the Rayfin 2.0.1
-  CLI: `tar` 8 needs Node 22, and the CLI pins `@azure/msal-node` 5.
+- Dependency updates clear the Dependabot advisories except one: the Rayfin 2.0.1 CLI
+  pins `@azure/msal-node` 5, and the fix is only in 7.1.
+- An override lifts `tar` to 8.1.7 under the Rayfin CLI. Its GitHub template download
+  unpacks the same files on Node 20, 22 and 24; npm warns on Node 20 because `tar` 8
+  declares Node 22.
 - Operations Hub on Node 20: 29 tests passed, TypeScript check and Vite build passed.
   The Rayfin CLI starts, regenerates identical function types and still packages zips.
 - With the pinned Python packages the data generator reproduces every table; the
   synced version changes only three supplier and manufacturer names.
 
 Imported from [Hanifff/fabric-iq-samples](https://github.com/Hanifff/fabric-iq-samples),
-commit `fef2beaea6c2a20ef885bb0dad75d9d0d05109ab`. Source licenses and internal
+commit `dd361c9fa7b67d02323236c2fb269adb126839c2`. Source licenses and internal
 structure are preserved. No blogs, articles, slides, personal delivery notes, Office/PDF
 documents, Git history or dependency caches are part of the import.
 
