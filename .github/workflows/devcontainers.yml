@@ -1,0 +1,67 @@
+# Builds every generated Codespaces configuration, runs its setup commands and checks
+# that the promised tools are installed, so the "Open in Codespaces" buttons keep working.
+name: Dev containers
+
+on:
+  pull_request:
+    paths:
+      - .devcontainer/**
+      - catalog/build.mjs
+      - .github/workflows/devcontainers.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devcontainers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    name: List configurations
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      configs: ${{ steps.list.outputs.configs }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: List configurations
+        id: list
+        run: echo "configs=$(find .devcontainer -name devcontainer.json | sort | jq -Rsc 'split("\n") | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: ${{ matrix.config }}
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        config: ${{ fromJSON(needs.list.outputs.configs) }}
+    env:
+      CONFIG: ${{ matrix.config }}
+      DEVCONTAINER_CLI: "@devcontainers/cli@0.92.0"
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+
+      - name: Create the dev container and run its setup
+        run: npx --yes "$DEVCONTAINER_CLI" up --workspace-folder . --config "$CONFIG"
+
+      - name: Check the installed tools
+        run: |
+          checks="$(node catalog/build.mjs --checks "$CONFIG")"
+          npx --yes "$DEVCONTAINER_CLI" exec --workspace-folder . --config "$CONFIG" bash -lc "$checks"
