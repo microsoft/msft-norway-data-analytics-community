@@ -8,7 +8,7 @@
   "deploysTo": "A disposable Fabric workspace on active capacity",
   "tryWithoutCloud": "Unit tests, data checks and a simulated Operations Hub preview run without signing in.",
   "prerequisites": [
-    "Python 3.12 and Azure CLI for deployment, and Node.js 20.19+, 22.12+ or 24 for the app. The codespace has all of them.",
+    "Python 3.12 and Azure CLI for deployment, and Node.js 22.12+ or 24 for the app. The codespace has all of them.",
     "A disposable Fabric workspace on active capacity, where you have Contributor or higher",
     "Read and Build on the semantic models, and tenant settings that allow Data Agents and Execute Queries",
     "Capacity administrator or contributor access, for the capacity preflight",
