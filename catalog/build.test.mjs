@@ -164,7 +164,7 @@ test('demo pages escape text from demo.json', () => {
     zipSize: null,
   });
   assert.ok(!html.includes('<script>alert'));
-  assert.match(html, /<dt>Author<\/dt><dd><a href="https:\/\/github\.com\/author">Author<\/a>.*Owned and maintained by <a href="https:\/\/github\.com\/Hanifff">Hanif Tadjik<\/a>/s);
+  assert.match(html, /<dt>Author<\/dt><dd><a href="https:\/\/github\.com\/author">Author<\/a>.*Maintained by <a href="https:\/\/github\.com\/Hanifff">Hanif Tadjik<\/a>, with demos shared by the community\./s);
   assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
   assert.ok(html.includes('<li>Use <code>az login</code> &lt;now&gt;</li>'));
   assert.ok(html.includes('echo &quot;&lt;b&gt;&quot;'));

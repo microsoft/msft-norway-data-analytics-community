@@ -189,9 +189,9 @@ Detailed policy and instructions:
 
 ### **Ownership & Responsibility**
 
-Hanif Tadjik owns this repository and the demo catalogue, whoever contributes.
-Contributors are the authors of their demos: they get write access through the team,
-never administration, and every change needs the owner's approval.
+Hanif Tadjik maintains this repository and the demo catalogue. Contributors are the
+authors of their demos, credited by name on the site, and work through pull requests
+that Hanif reviews.
 
 ✅ **DO:**
 - Look after your project folder: `projects/[your-name]/`
@@ -264,7 +264,7 @@ docs: shared-resources - updated deployment guide
 
 ### **Projects Folder**
 - **One folder per contributor**: `projects/[your-name]/`
-- Each contributor looks after their own folder; the repository owner approves every change
+- Each contributor looks after their own folder; the maintainer reviews every change
 - Sub-organize by project: `projects/[your-name]/[project-name]/`
 - **No nested changes outside your folder without permission**
 
@@ -346,9 +346,8 @@ docs: shared-resources - updated deployment guide
 
 ## 📞 Repository Maintainers
 
-- **Repository owner and sole maintainer**: Hanif Tadjik ([Hanifff](https://github.com/Hanifff)) — haniftadjik@microsoft.com
-- Contributions don't change ownership. Contributors are credited as the authors of their
-  demos, get write access at most, and need the owner's approval for every change.
+- **Repository owner and maintainer**: Hanif Tadjik ([Hanifff](https://github.com/Hanifff)) — haniftadjik@microsoft.com
+- Contributors are credited as the authors of their demos.
 - Microsoft organization administrators and required service accounts retain their
   organization-level authority; this designation does not change those permissions.
 

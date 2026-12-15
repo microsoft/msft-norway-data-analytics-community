@@ -67,23 +67,22 @@ A branch here is simpler than a fork: there's no fork to keep in sync, and check
 - The first time you contribute, the Microsoft policy bot checks whether you need to sign the [Contributor License Agreement](https://cla.opensource.microsoft.com). Microsoft employees don't.
 - If you're not a member of the Microsoft GitHub organization, a maintainer approves the workflow runs on your pull request before they start.
 
-Both routes end in the same pull request checks: Copilot review, CodeQL, secret scanning and approval from the repository owner.
+Both routes end in the same pull request checks: Copilot review, CodeQL, secret scanning and a review from the maintainer.
 
-### Step 2: Understand Ownership and Your Role
+### Step 2: Understand Your Role
 
-**Hanif Tadjik ([Hanifff](https://github.com/Hanifff)) owns this repository and the demo catalogue, whoever contributes.** Contributing doesn't make you an owner or administrator:
-- Team members get write access only; administering the repository and its settings stays with the owner.
-- Every change needs the owner's approval before it merges.
-- The owner can edit, move or remove any content, including yours.
+Hanif Tadjik ([Hanifff](https://github.com/Hanifff)) maintains this repository and the demo catalogue, and reviews every pull request to keep the catalogue consistent and working.
 
-**You're the author of your demos** in `projects/[your-name]/`, and the catalogue credits you on their pages:
+**You're the author of your demos** in `projects/[your-name]/`, and the catalogue credits you by name on their pages:
 - You're responsible for all content in your folder
 - You decide the structure of your sub-projects
 - You keep your demos' READMEs and `demo.json` up to date
 
+Team members get write access, so they can work on branches here; repository settings stay with the maintainer. The maintainer may also tidy content when needed, for example to fix links or keep a demo working.
+
 **Leave alone**: other contributors' folders and the shared areas (templates, best practices, the catalogue and the generated files)
 - Do not modify content outside your folder without explicit permission
-- Ask the owner before changing shared resources
+- Ask the maintainer before changing shared resources
 - Use Pull Requests for any changes to shared areas
 
 ### Step 3: Create Your Project Structure
@@ -202,7 +201,7 @@ A minimal `demo.json`:
 }
 ```
 
-- `author` is you. The demo page credits you as its author; the repository owner still approves and maintains it.
+- `author` is you; the demo page credits you by name.
 - `workloads` must use the product names in [catalog/demo.schema.json](catalog/demo.schema.json). With the `$schema` line, VS Code suggests and checks every field as you type.
 - `codespaces` gives the demo its own codespace, based on Python 3.12 with the GitHub CLI. `tools` adds what else the demo needs, `packages` adds Debian packages, `setup` runs once in `workdir` (default `code`) when the codespace is created, and `ports` labels forwarded ports. Use `"codespaces": {}` for the base environment only, or leave `codespaces` out if a codespace doesn't suit the demo.
 - Write the `run` commands in `steps` for Bash, starting in `workdir`. Put offline checks first, and say clearly when a step creates paid resources.

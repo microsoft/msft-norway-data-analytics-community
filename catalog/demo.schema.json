@@ -23,7 +23,7 @@
       "maxLength": 220
     },
     "author": {
-      "description": "The person who wrote the demo, credited on its page. The repository owner approves and maintains every demo.",
+      "description": "The person who wrote the demo, credited by name on its page.",
       "type": "object",
       "additionalProperties": false,
       "required": ["name", "github"],

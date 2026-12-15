@@ -568,7 +568,7 @@ ${body}
   <div class="wrap footer-grid">
     <div>
       <p class="footer-title">Microsoft Norway Data &amp; Analytics Community</p>
-      <p>Owned and maintained by <a href="https://github.com/${REPO_OWNER.github}">${esc(REPO_OWNER.name)}</a>.</p>
+      <p>Maintained by <a href="https://github.com/${REPO_OWNER.github}">${esc(REPO_OWNER.name)}</a>, with demos shared by the community.</p>
       <p>Demos use synthetic data. They are not production-ready or supported Microsoft products.</p>
     </div>
     <nav aria-label="Footer">
