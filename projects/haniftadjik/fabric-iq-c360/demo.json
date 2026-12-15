@@ -2,7 +2,7 @@
   "$schema": "../../../catalog/demo.schema.json",
   "title": "Fabric IQ Customer 360",
   "summary": "Two data agents answer the same questions over the same fictional customer data, one with an ontology and one without, so you can compare their grounding.",
-  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "author": { "name": "Hanif Tadjik", "github": "Hanifff" },
   "workloads": ["Microsoft Fabric", "Fabric IQ", "Power BI"],
   "tags": ["Ontology", "Data agents", "Direct Lake", "Git integration", "Notebooks"],
   "deploysTo": "Your Fabric workspace, through Git integration with your own copy of this repository",

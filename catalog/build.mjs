@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the demo catalogue from the folders under projects/<owner>/<project>/.
+// Builds the demo catalogue from the folders under projects/<contributor>/<project>/.
 // It validates each demo.json, regenerates the README catalogue table and the
 // GitHub Codespaces configurations, and writes the static site.
 //
@@ -14,6 +14,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const REPO = 'microsoft/msft-norway-data-analytics-community';
+// Owns and maintains the repository and the catalogue, whoever contributes the demos.
+export const REPO_OWNER = { name: 'Hanif Tadjik', github: 'Hanifff' };
 export const SITE_URL = 'https://microsoft.github.io/msft-norway-data-analytics-community/';
 export const README_START = '<!-- catalogue:start -->';
 export const README_END = '<!-- catalogue:end -->';
@@ -195,14 +197,14 @@ function encodePath(value) {
   return value.split('/').map(encodeURIComponent).join('/');
 }
 
-// Gives every project a URL- and folder-safe slug, prefixing the owner when names collide.
+// Gives every project a URL- and folder-safe slug, prefixing the contributor when names collide.
 export function assignSlugs(projects) {
   const safe = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'demo';
   const counts = new Map();
   for (const project of projects) counts.set(safe(project.name), (counts.get(safe(project.name)) ?? 0) + 1);
   const used = new Set();
   for (const project of projects) {
-    let slug = counts.get(safe(project.name)) > 1 ? safe(`${project.owner}-${project.name}`) : safe(project.name);
+    let slug = counts.get(safe(project.name)) > 1 ? safe(`${project.contributor}-${project.name}`) : safe(project.name);
     for (let n = 2; used.has(slug); n += 1) slug = `${slug.replace(/-\d+$/, '')}-${n}`;
     used.add(slug);
     project.slug = slug;
@@ -224,17 +226,17 @@ function addLinks(project) {
   return project;
 }
 
-function normalize({ owner, name, dir, manifest, fallback }) {
+function normalize({ contributor, name, dir, manifest, fallback }) {
   const m = manifest ?? {};
   return {
-    owner,
+    contributor,
     name,
     dir,
     hasManifest: Boolean(manifest),
     title: m.title ?? (fallback.title || name),
     summary: m.summary ?? fallback.summary,
-    ownerName: m.owner?.name ?? owner,
-    ownerGithub: m.owner?.github ?? null,
+    authorName: m.author?.name ?? contributor,
+    authorGithub: m.author?.github ?? null,
     workloads: m.workloads ?? [],
     tags: m.tags ?? [],
     deploysTo: m.deploysTo ?? null,
@@ -255,15 +257,15 @@ function normalize({ owner, name, dir, manifest, fallback }) {
   };
 }
 
-// Finds every projects/<owner>/<project>/README.md and reads its optional demo.json.
+// Finds every projects/<contributor>/<project>/README.md and reads its optional demo.json.
 export function discoverProjects(root, schema) {
   const projects = [];
   const errors = [];
   const warnings = [];
   const base = path.join(root, 'projects');
-  for (const owner of listDirectories(base)) {
-    for (const name of listDirectories(path.join(base, owner))) {
-      const dir = `projects/${owner}/${name}`;
+  for (const contributor of listDirectories(base)) {
+    for (const name of listDirectories(path.join(base, contributor))) {
+      const dir = `projects/${contributor}/${name}`;
       const abs = path.join(root, dir);
       const readme = path.join(abs, 'README.md');
       if (!fs.existsSync(readme)) {
@@ -297,7 +299,7 @@ export function discoverProjects(root, schema) {
           message: 'No demo.json, so the catalogue uses the README title and first paragraph. See CONTRIBUTING.md.',
         });
       }
-      projects.push(normalize({ owner, name, dir, manifest, fallback }));
+      projects.push(normalize({ contributor, name, dir, manifest, fallback }));
     }
   }
   projects.sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' }) || a.dir.localeCompare(b.dir));
@@ -566,6 +568,7 @@ ${body}
   <div class="wrap footer-grid">
     <div>
       <p class="footer-title">Microsoft Norway Data &amp; Analytics Community</p>
+      <p>Owned and maintained by <a href="https://github.com/${REPO_OWNER.github}">${esc(REPO_OWNER.name)}</a>.</p>
       <p>Demos use synthetic data. They are not production-ready or supported Microsoft products.</p>
     </div>
     <nav aria-label="Footer">
@@ -590,7 +593,7 @@ ${body}
 
 function card(project) {
   const families = unique(project.workloads.map(familyOf));
-  const search = [project.title, project.summary, project.ownerName, ...project.workloads, ...project.tags]
+  const search = [project.title, project.summary, project.authorName, ...project.workloads, ...project.tags]
     .join(' ')
     .toLowerCase();
   const deploys = project.deploysTo
@@ -775,13 +778,13 @@ function needsPanel(project) {
 }
 
 export function renderProject(project) {
-  const owner = project.ownerGithub
-    ? `<a href="https://github.com/${encodeURIComponent(project.ownerGithub)}">${esc(project.ownerName)}</a>`
-    : esc(project.ownerName);
+  const author = project.authorGithub
+    ? `<a href="https://github.com/${encodeURIComponent(project.authorGithub)}">${esc(project.authorName)}</a>`
+    : esc(project.authorName);
   const facts = [
     project.deploysTo ? `<div><dt>Deploys to</dt><dd>${inline(project.deploysTo)}</dd></div>` : '',
     project.tryWithoutCloud ? `<div><dt>Without the cloud</dt><dd>${inline(project.tryWithoutCloud)}</dd></div>` : '',
-    `<div><dt>Owner</dt><dd>${owner}</dd></div>`,
+    `<div><dt>Author</dt><dd>${author}</dd></div>`,
     project.updated
       ? `<div><dt>Last updated</dt><dd><time datetime="${esc(project.updated)}">${formatDate(project.updated)}</time></dd></div>`
       : '',
@@ -908,7 +911,7 @@ export function buildSite(projects, { root, out }) {
     slug: project.slug,
     title: project.title,
     summary: project.summary,
-    owner: { name: project.ownerName, github: project.ownerGithub },
+    author: { name: project.authorName, github: project.authorGithub },
     workloads: project.workloads,
     tags: project.tags,
     page: project.pageUrl,

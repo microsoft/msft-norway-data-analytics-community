@@ -28,7 +28,7 @@ const schema = JSON.parse(fs.readFileSync(path.join(here, 'demo.schema.json'), '
 const minimal = {
   title: 'Sample demo',
   summary: 'Shows how the catalogue reads a demo manifest.',
-  owner: { name: 'Sample Owner', github: 'sample-owner' },
+  author: { name: 'Sample Author', github: 'sample-author' },
   workloads: ['Microsoft Fabric'],
 };
 
@@ -43,9 +43,9 @@ function fixture(files) {
 
 test('every published demo.json matches the schema', () => {
   const projects = path.join(here, '..', 'projects');
-  for (const owner of fs.readdirSync(projects)) {
-    for (const name of fs.readdirSync(path.join(projects, owner))) {
-      const file = path.join(projects, owner, name, 'demo.json');
+  for (const contributor of fs.readdirSync(projects)) {
+    for (const name of fs.readdirSync(path.join(projects, contributor))) {
+      const file = path.join(projects, contributor, name, 'demo.json');
       if (fs.existsSync(file)) assert.deepEqual(validate(schema, JSON.parse(fs.readFileSync(file, 'utf8'))), [], file);
     }
   }
@@ -55,13 +55,13 @@ test('validation reports missing, unknown and malformed fields', () => {
   const errors = validate(schema, {
     ...minimal,
     summary: undefined,
-    owner: { name: 'Sample Owner', github: '-bad-' },
+    author: { name: 'Sample Author', github: '-bad-' },
     workloads: ['Microsoft Fabric', 'Not a product'],
     colour: 'blue',
     codespaces: { workdir: '../outside' },
   });
   assert.ok(errors.includes('summary must be a string'), errors.join('\n'));
-  assert.ok(errors.includes('owner.github is not in the expected format'));
+  assert.ok(errors.includes('author.github is not in the expected format'));
   assert.ok(errors.some((error) => error.startsWith('workloads[1] must be one of')));
   assert.ok(errors.includes('colour is not a known property'));
   assert.ok(errors.includes('codespaces.workdir is not in the expected format'));
@@ -80,11 +80,11 @@ test('the README fallback reads the title and first plain paragraph', () => {
   assert.deepEqual(result, { title: 'My demo', summary: 'Uses Fabric and fabric_env.py to load data.' });
 });
 
-test('slugs get the owner prefix only when project names collide', () => {
+test('slugs get the contributor prefix only when project names collide', () => {
   const projects = assignSlugs([
-    { owner: 'anna', name: 'Sales Demo' },
-    { owner: 'bjorn', name: 'sales-demo' },
-    { owner: 'anna', name: 'other' },
+    { contributor: 'anna', name: 'Sales Demo' },
+    { contributor: 'bjorn', name: 'sales-demo' },
+    { contributor: 'anna', name: 'other' },
   ]);
   assert.deepEqual(
     projects.map((project) => project.slug),
@@ -143,8 +143,8 @@ test('demo pages escape text from demo.json', () => {
     slug: 'x',
     title: '<script>alert(1)</script>',
     summary: 'Summary with "quotes" & `code`',
-    ownerName: 'Owner',
-    ownerGithub: 'owner',
+    authorName: 'Author',
+    authorGithub: 'author',
     workloads: ['Azure SQL'],
     tags: [],
     deploysTo: null,
@@ -154,8 +154,8 @@ test('demo pages escape text from demo.json', () => {
     steps: [{ title: 'Run', run: 'echo "<b>"' }],
     source: null,
     codespaces: null,
-    dir: 'projects/owner/x',
-    workdirPath: 'projects/owner/x',
+    dir: 'projects/anna/x',
+    workdirPath: 'projects/anna/x',
     pageUrl: 'https://example.org/x/',
     readmeUrl: 'https://example.org/readme',
     treeUrl: 'https://example.org/tree',
@@ -164,6 +164,7 @@ test('demo pages escape text from demo.json', () => {
     zipSize: null,
   });
   assert.ok(!html.includes('<script>alert'));
+  assert.match(html, /<dt>Author<\/dt><dd><a href="https:\/\/github\.com\/author">Author<\/a>.*Owned and maintained by <a href="https:\/\/github\.com\/Hanifff">Hanif Tadjik<\/a>/s);
   assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
   assert.ok(html.includes('<li>Use <code>az login</code> &lt;now&gt;</li>'));
   assert.ok(html.includes('echo &quot;&lt;b&gt;&quot;'));

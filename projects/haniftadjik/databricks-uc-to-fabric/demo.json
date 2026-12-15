@@ -2,7 +2,7 @@
   "$schema": "../../../catalog/demo.schema.json",
   "title": "Databricks Unity Catalog to Fabric",
   "summary": "Govern synthetic tables with Unity Catalog policies in Azure Databricks, then share them with Fabric through a mirrored catalog and OneLake roles.",
-  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "author": { "name": "Hanif Tadjik", "github": "Hanifff" },
   "workloads": ["Azure Databricks", "Microsoft Fabric", "OneLake"],
   "tags": ["Unity Catalog", "Mirroring", "OneLake security", "Asset Bundles", "Private networking"],
   "deploysTo": "Your Azure Databricks and Fabric workspaces, on networking and identities you prepare",

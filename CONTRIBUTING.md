@@ -67,18 +67,23 @@ A branch here is simpler than a fork: there's no fork to keep in sync, and check
 - The first time you contribute, the Microsoft policy bot checks whether you need to sign the [Contributor License Agreement](https://cla.opensource.microsoft.com). Microsoft employees don't.
 - If you're not a member of the Microsoft GitHub organization, a maintainer approves the workflow runs on your pull request before they start.
 
-Both routes end in the same pull request checks: Copilot review, CodeQL, secret scanning and approval from a code owner.
+Both routes end in the same pull request checks: Copilot review, CodeQL, secret scanning and approval from the repository owner.
 
-### Step 2: Understand Your Ownership
+### Step 2: Understand Ownership and Your Role
 
-**You own**: `projects/[your-name]/` directory
-- You have exclusive access to organize your projects
-- You are responsible for all content in your folder
+**Hanif Tadjik ([Hanifff](https://github.com/Hanifff)) owns this repository and the demo catalogue, whoever contributes.** Contributing doesn't make you an owner or administrator:
+- Team members get write access only; administering the repository and its settings stays with the owner.
+- Every change needs the owner's approval before it merges.
+- The owner can edit, move or remove any content, including yours.
+
+**You're the author of your demos** in `projects/[your-name]/`, and the catalogue credits you on their pages:
+- You're responsible for all content in your folder
 - You decide the structure of your sub-projects
+- You keep your demos' READMEs and `demo.json` up to date
 
-**You do NOT own**: Other contributors' folders, templates, best-practices (shared areas)
+**Leave alone**: other contributors' folders and the shared areas (templates, best practices, the catalogue and the generated files)
 - Do not modify content outside your folder without explicit permission
-- Request write access before making changes to shared resources
+- Ask the owner before changing shared resources
 - Use Pull Requests for any changes to shared areas
 
 ### Step 3: Create Your Project Structure
@@ -181,7 +186,7 @@ A minimal `demo.json`:
   "$schema": "../../../catalog/demo.schema.json",
   "title": "Customer 360 data lake",
   "summary": "One or two sentences on what the demo shows.",
-  "owner": { "name": "Jane Smith", "github": "jsmith" },
+  "author": { "name": "Jane Smith", "github": "jsmith" },
   "workloads": ["Microsoft Fabric", "Power BI"],
   "codespaces": {
     "tools": ["azure-cli"],
@@ -197,6 +202,7 @@ A minimal `demo.json`:
 }
 ```
 
+- `author` is you. The demo page credits you as its author; the repository owner still approves and maintains it.
 - `workloads` must use the product names in [catalog/demo.schema.json](catalog/demo.schema.json). With the `$schema` line, VS Code suggests and checks every field as you type.
 - `codespaces` gives the demo its own codespace, based on Python 3.12 with the GitHub CLI. `tools` adds what else the demo needs, `packages` adds Debian packages, `setup` runs once in `workdir` (default `code`) when the codespace is created, and `ports` labels forwarded ports. Use `"codespaces": {}` for the base environment only, or leave `codespaces` out if a codespace doesn't suit the demo.
 - Write the `run` commands in `steps` for Bash, starting in `workdir`. Put offline checks first, and say clearly when a step creates paid resources.
@@ -226,7 +232,7 @@ Every project should have:
    - Project name and description
    - Business problem it solves
    - Key technologies and Azure services
-   - Owner name and contact email
+   - Author name and contact email
    - Getting started instructions
    - Link to detailed documentation
 
@@ -416,7 +422,7 @@ Include sample code or screenshots.
 ## 📝 Deployment Guide
 Link to detailed deployment instructions.
 
-## 👤 Owner
+## 👤 Author
 - **Name**: [Your Name]
 - **Email**: [Your Email]
 - **Team**: [Your Team]
@@ -443,7 +449,7 @@ Common questions and solutions.
 **Do This**:
 1. Create an Issue with `[ACCESS REQUEST]` tag
 2. Explain why you need access
-3. Get explicit approval from the folder owner
+3. Get explicit approval from the folder's author
 4. Wait for permission grant before proceeding
 
 **Don't**:
@@ -455,12 +461,12 @@ Common questions and solutions.
 
 **Do This**:
 1. Create an Issue with `[BUG]` tag
-2. Tag the project owner
+2. Tag the project's author
 3. Provide clear reproduction steps
 4. Offer to help fix if you have the skills
 
 **Don't**:
-- Fix it without consulting the owner
+- Fix it without consulting the author
 - Work around the bug silently
 - Complain without offering solutions
 
@@ -511,7 +517,7 @@ Before submitting your PR, verify:
 - [ ] Architecture is documented
 - [ ] Deployment steps are clear
 - [ ] Examples are provided
-- [ ] Owner information is current
+- [ ] Author information is current
 - [ ] Links are valid
 
 ### Process Checklist

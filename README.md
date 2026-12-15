@@ -75,7 +75,7 @@ msft-norway-data-analytics-community/
 ├── .devcontainer/ (Codespaces: a shared Dockerfile and a generated configuration per demo)
 │
 ├── projects/
-│   ├── [project-owner]/
+│   ├── [contributor]/
 │   │   ├── [project-name]/
 │   │   │   ├── README.md (project overview)
 │   │   │   ├── demo.json (catalogue entry and Codespaces setup)
@@ -85,7 +85,7 @@ msft-norway-data-analytics-community/
 │   │   │   ├── documentation/
 │   │   │   └── assets/
 │   │
-│   └── [project-owner]/
+│   └── [contributor]/
 │       └── [another-project]/
 │
 ├── templates/
@@ -154,7 +154,7 @@ High-level architecture overview and diagram.
 ## Getting Started
 Step-by-step instructions to deploy or run.
 
-## Owner
+## Author
 - Name: [Your Name]
 - Email: [Your Email]
 - Last Updated: [Date]
@@ -189,8 +189,12 @@ Detailed policy and instructions:
 
 ### **Ownership & Responsibility**
 
+Hanif Tadjik owns this repository and the demo catalogue, whoever contributes.
+Contributors are the authors of their demos: they get write access through the team,
+never administration, and every change needs the owner's approval.
+
 ✅ **DO:**
-- Own your project folder: `projects/[your-name]/`
+- Look after your project folder: `projects/[your-name]/`
 - Update your project README with contact information
 - Clearly document your project structure and purpose
 - Respond to questions or requests related to your projects
@@ -198,7 +202,7 @@ Detailed policy and instructions:
 ❌ **DON'T:**
 - Modify another team member's project without explicit permission
 - Delete or rename directories that don't belong to you
-- Leave projects undocumented or with unclear ownership
+- Leave projects undocumented or without a named author
 - Commit large binaries (>10MB) without discussion
 
 ### **Branch Strategy**
@@ -223,7 +227,7 @@ and resolved secret scanning alerts. It also blocks force pushes and deletion.
 Use clear, descriptive commit messages:
 
 ```
-project: [owner]/[project-name] - brief description
+project: [your-name]/[project-name] - brief description
 
 Example:
 project: jsmith/customer-data-lake - added Synapse pipeline templates
@@ -259,8 +263,8 @@ docs: shared-resources - updated deployment guide
 ## 🏗️ Directory Conventions
 
 ### **Projects Folder**
-- **Owner-based structure**: `projects/[your-name]/`
-- Each engineer owns their folder exclusively
+- **One folder per contributor**: `projects/[your-name]/`
+- Each contributor looks after their own folder; the repository owner approves every change
 - Sub-organize by project: `projects/[your-name]/[project-name]/`
 - **No nested changes outside your folder without permission**
 
@@ -336,13 +340,15 @@ docs: shared-resources - updated deployment guide
 - **Found a bug?** Open an issue with the **Bug** form (`[BUG]` tag)
 - **Have feedback?** Open an issue with the **Feedback** form (`[FEEDBACK]` tag)
 - **Found a security vulnerability?** Do not open an issue; follow [SECURITY.md](SECURITY.md)
-- **Want to collaborate?** Reach out to the project owner directly
+- **Want to collaborate?** Reach out to the project's author directly
 
 ---
 
 ## 📞 Repository Maintainers
 
-- **Sole project maintainer**: Hanif Tadjik ([Hanifff](https://github.com/Hanifff)) — haniftadjik@microsoft.com
+- **Repository owner and sole maintainer**: Hanif Tadjik ([Hanifff](https://github.com/Hanifff)) — haniftadjik@microsoft.com
+- Contributions don't change ownership. Contributors are credited as the authors of their
+  demos, get write access at most, and need the owner's approval for every change.
 - Microsoft organization administrators and required service accounts retain their
   organization-level authority; this designation does not change those permissions.
 

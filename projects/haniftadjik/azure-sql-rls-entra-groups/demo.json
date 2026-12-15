@@ -2,7 +2,7 @@
   "$schema": "../../../catalog/demo.schema.json",
   "title": "Azure SQL authorization",
   "summary": "Database-enforced read and write access driven by Microsoft Entra groups, with SQL tests and optional REST and GraphQL APIs behind API Management.",
-  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "author": { "name": "Hanif Tadjik", "github": "Hanifff" },
   "workloads": ["Azure SQL", "Microsoft Entra ID", "Azure Functions", "Azure API Management"],
   "tags": ["Row-level security", "Token passthrough", "GraphQL", ".NET"],
   "deploysTo": "A disposable Azure resource group and Entra test groups",

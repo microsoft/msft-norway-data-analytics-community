@@ -2,7 +2,7 @@
   "$schema": "../../../catalog/demo.schema.json",
   "title": "Fabric IQ operations",
   "summary": "Planning, maintenance and procurement models, data agents, streaming telemetry and an Operations Hub Fabric App over synthetic Contoso operations data.",
-  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "author": { "name": "Hanif Tadjik", "github": "Hanifff" },
   "workloads": ["Microsoft Fabric", "Fabric IQ", "Real-Time Intelligence", "Power BI"],
   "tags": ["Data agents", "Direct Lake", "Eventstream", "Eventhouse", "Fabric Apps", "React"],
   "deploysTo": "A disposable Fabric workspace on active capacity",
