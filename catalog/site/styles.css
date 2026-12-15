@@ -140,10 +140,9 @@ h1, h2, h3 { line-height: 1.2; }
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(36rem 22rem at 6% -5%, rgb(242 80 34 / 36%), transparent 70%),
-    radial-gradient(34rem 22rem at 36% 120%, rgb(127 186 0 / 28%), transparent 70%),
-    radial-gradient(42rem 26rem at 74% -15%, rgb(0 164 239 / 38%), transparent 70%),
-    radial-gradient(30rem 22rem at 104% 95%, rgb(255 185 0 / 28%), transparent 70%);
+    radial-gradient(42rem 26rem at 78% -15%, rgb(0 164 239 / 38%), transparent 70%),
+    radial-gradient(36rem 22rem at 4% -10%, rgb(0 103 184 / 32%), transparent 70%),
+    radial-gradient(34rem 22rem at 40% 125%, rgb(80 230 255 / 12%), transparent 70%);
 }
 
 .hero-glow::after {
@@ -181,7 +180,7 @@ h1 {
 }
 
 .ms-gradient-text {
-  background: linear-gradient(90deg, var(--ms-red), var(--ms-yellow) 34%, var(--ms-green) 66%, var(--ms-blue));
+  background: linear-gradient(90deg, #50e6ff, var(--ms-blue) 70%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -598,7 +597,7 @@ h1 {
   gap: 1rem 2rem;
   border-color: rgb(0 164 239 / 40%);
   background:
-    linear-gradient(120deg, rgb(0 164 239 / 12%), rgb(127 186 0 / 9%) 60%, rgb(255 185 0 / 9%));
+    linear-gradient(120deg, rgb(0 164 239 / 13%), rgb(0 164 239 / 4%));
 }
 
 .launch-primary > div:first-child { flex: 1 1 22rem; display: grid; gap: 0.5rem; }
