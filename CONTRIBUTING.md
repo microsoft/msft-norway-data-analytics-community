@@ -9,11 +9,12 @@ Welcome! Thank you for contributing to our community repository. This document p
 1. [Before You Start](#before-you-start)
 2. [Getting Started](#getting-started)
 3. [Your Folder Structure](#your-folder-structure)
-4. [Content Guidelines](#content-guidelines)
-5. [Submission Process](#submission-process)
-6. [Code Standards](#code-standards)
-7. [Documentation Standards](#documentation-standards)
-8. [Resolving Conflicts](#resolving-conflicts)
+4. [Add Your Demo to the Catalogue](#add-your-demo-to-the-catalogue)
+5. [Content Guidelines](#content-guidelines)
+6. [Submission Process](#submission-process)
+7. [Code Standards](#code-standards)
+8. [Documentation Standards](#documentation-standards)
+9. [Resolving Conflicts](#resolving-conflicts)
 
 ---
 
@@ -40,11 +41,16 @@ For more information, see the [Code of Conduct FAQ](https://opensource.microsoft
 
 ## Getting Started
 
-### Step 1: Set Up Your Local Environment
+### Step 1: Choose How You Contribute
+
+**Microsoft Norway team members: work on a branch in this repository.** You don't need a fork.
+
+1. Link your GitHub account to your Microsoft account in the Microsoft open source portal, if you haven't already.
+2. Ask a maintainer to add you to the `msft-norway-data-analytics` team. The team has write access, so you can push branches here.
+3. Clone the repository and create a branch for your work:
 
 ```bash
-# Clone the repository
-git clone https://github.com/microsoft-norway/data-analytics-community.git
+git clone https://github.com/microsoft/msft-norway-data-analytics-community.git
 cd msft-norway-data-analytics-community
 
 # Create a feature branch for your work
@@ -53,6 +59,15 @@ git checkout -b projects/[your-name]/[feature-description]
 # Example:
 git checkout -b projects/jsmith/customer-360-data-lake
 ```
+
+A branch here is simpler than a fork: there's no fork to keep in sync, and checks on your pull request start straight away.
+
+**Everyone else: fork the repository and open a pull request.** This is also the route while your team access is being set up. Push a branch to your fork and open a pull request against `main`.
+
+- The first time you contribute, the Microsoft policy bot checks whether you need to sign the [Contributor License Agreement](https://cla.opensource.microsoft.com). Microsoft employees don't.
+- If you're not a member of the Microsoft GitHub organization, a maintainer approves the workflow runs on your pull request before they start.
+
+Both routes end in the same pull request checks: Copilot review, CodeQL, secret scanning and approval from a code owner.
 
 ### Step 2: Understand Your Ownership
 
@@ -82,6 +97,8 @@ touch projects/[your-name]/[project-name]/README.md
 # - Add documentation
 ```
 
+Then add a `demo.json` so your project shows up properly in the [demo catalogue](#add-your-demo-to-the-catalogue).
+
 ## Repository Enforcement Policy
 
 The following rules apply to all contributors and all branches:
@@ -110,6 +127,7 @@ projects/jsmith/
 ├── README.md (optional - overview of all your projects)
 ├── customer-360-data-lake/
 │   ├── README.md (required - project overview)
+│   ├── demo.json (recommended - catalogue entry and Codespaces setup)
 │   ├── architecture/
 │   │   ├── architecture-diagram.svg
 │   │   └── data-flow.md
@@ -143,10 +161,58 @@ projects/jsmith/
 - Delete or rename folders within your space
 
 ❌ **You cannot**:
-- Modify folders outside `projects/[your-name]/`
+- Modify folders outside `projects/[your-name]/`, apart from the files `node catalog/build.mjs` generates
 - Push directly to `main` (use PR workflow)
 - Commit secrets, credentials, or large binaries
 - Remove others' content
+
+---
+
+## Add Your Demo to the Catalogue
+
+The [demo catalogue](https://microsoft.github.io/msft-norway-data-analytics-community/) lists every folder under `projects/[your-name]/` that has a `README.md`. It's rebuilt automatically when a pull request is merged into `main`.
+
+Without a `demo.json`, the catalogue shows only your README's title and first paragraph. Add a `demo.json` next to the README to give the demo a full page: what it shows, which products it uses, what you need, what it costs, quick-start steps and an **Open in Codespaces** button.
+
+A minimal `demo.json`:
+
+```json
+{
+  "$schema": "../../../catalog/demo.schema.json",
+  "title": "Customer 360 data lake",
+  "summary": "One or two sentences on what the demo shows.",
+  "owner": { "name": "Jane Smith", "github": "jsmith" },
+  "workloads": ["Microsoft Fabric", "Power BI"],
+  "codespaces": {
+    "tools": ["azure-cli"],
+    "setup": "python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt"
+  },
+  "steps": [
+    {
+      "title": "Run the offline checks",
+      "text": "These need no sign-in or cloud resources.",
+      "run": ".venv/bin/python -m unittest discover -s tests"
+    }
+  ]
+}
+```
+
+- `workloads` must use the product names in [catalog/demo.schema.json](catalog/demo.schema.json). With the `$schema` line, VS Code suggests and checks every field as you type.
+- `codespaces` gives the demo its own codespace, based on Python 3.12 with the GitHub CLI. `tools` adds what else the demo needs, `packages` adds Debian packages, `setup` runs once in `workdir` (default `code`) when the codespace is created, and `ports` labels forwarded ports. Use `"codespaces": {}` for the base environment only, or leave `codespaces` out if a codespace doesn't suit the demo.
+- Write the `run` commands in `steps` for Bash, starting in `workdir`. Put offline checks first, and say clearly when a step creates paid resources.
+- Optional fields: `tags`, `deploysTo`, `tryWithoutCloud`, `prerequisites`, `cost` and `source`, the repository you develop the demo in if it's somewhere else.
+
+Then build the catalogue. It needs Node.js 20 or later and no packages:
+
+```bash
+# Validate every demo.json and update the generated files
+node catalog/build.mjs
+
+# Preview the site at http://127.0.0.1:8080/msft-norway-data-analytics-community/
+node catalog/build.mjs --serve
+```
+
+The build regenerates the demo table in `README.md` and the configurations in `.devcontainer/`. Commit them with your demo, and don't edit them by hand; the pull request check fails if they're out of date. If they conflict with someone else's merged demo, merge `main` into your branch, run `node catalog/build.mjs` again and commit the result.
 
 ---
 
@@ -216,18 +282,21 @@ mkdir -p projects/[your-name]/[project-name]/{architecture,code,deployment,docum
 # 3. Create comprehensive README
 # See README template in main README.md
 
-# 4. Commit with proper message, from your GitHub noreply address or another
+# 4. Add a demo.json, then validate it and update the generated catalogue files
+node catalog/build.mjs
+
+# 5. Commit with proper message, from your GitHub noreply address or another
 #    email verified on your GitHub account so the commit links to your profile
-git add projects/[your-name]/[project-name]/
+git add projects/[your-name]/[project-name]/ README.md .devcontainer/
 git commit -m "project: [your-name]/[project-name] - brief description"
 
-# 5. Push to remote
+# 6. Push to remote (your fork, if you're not on the team)
 git push origin projects/[your-name]/[project-name]
 
-# 6. Create Pull Request
+# 7. Create Pull Request
 # - Title: "Add project: [project-name]"
 # - Description: Link to project README
-# - Request 1 peer reviewer
+# - Code owners are asked to review automatically
 ```
 
 ### For Shared Resources (Templates, Best Practices)
@@ -438,6 +507,7 @@ Before submitting your PR, verify:
 
 ### Documentation Checklist
 - [ ] README.md is complete
+- [ ] demo.json describes the demo, and `node catalog/build.mjs --check` passes
 - [ ] Architecture is documented
 - [ ] Deployment steps are clear
 - [ ] Examples are provided
@@ -447,7 +517,7 @@ Before submitting your PR, verify:
 ### Process Checklist
 - [ ] Feature branch named properly
 - [ ] Commit messages are descriptive
-- [ ] Changes only in your folder (if applicable)
+- [ ] Changes only in your folder (if applicable), plus the generated catalogue files
 - [ ] PR description explains the changes
 - [ ] Reviewers have been requested
 
@@ -464,4 +534,4 @@ Before submitting your PR, verify:
 
 **Happy contributing! 🎉**
 
-Last Updated: April 2026
+Last Updated: December 2026

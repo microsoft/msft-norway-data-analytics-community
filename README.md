@@ -26,20 +26,28 @@ This repository serves as a centralized hub for Microsoft Norway's Data and Anal
 
 ## Demo catalogue
 
+**Browse the demos at <https://microsoft.github.io/msft-norway-data-analytics-community/>.**
+Each demo page says what the demo shows, what you need and what it costs, and gives a
+quick start. You can open the demo in GitHub Codespaces with its tools installed, or
+download only its files. The site and the table below are generated from each
+project's folder and `demo.json`, so new projects appear once their pull request is merged.
+
 **Project owner and repository maintainer: Hanif Tadjik (Hanifff), haniftadjik@microsoft.com.**
 
-These six examples use synthetic data and are **demonstrations, not production-ready or
+These examples use synthetic data and are **demonstrations, not production-ready or
 supported Microsoft products**. Start with each project's README for architecture,
 permissions, setup, deployment, costs, cleanup and known limitations.
 
-| Demo | Workload and example | Setup and details | Original source |
+<!-- catalogue:start -->
+| Demo | What it shows | Products | Get started |
 | --- | --- | --- | --- |
-| Fabric IQ operations | Planning, maintenance and procurement models, data agents, streaming telemetry and an Operations Hub Fabric App | [Project README](projects/haniftadjik/fabric-iq-samples/README.md) | [Public repo](https://github.com/Hanifff/fabric-iq-samples) |
-| Agentic SAP ingestion | Copilot and Fabric MCP building metadata-driven ingestion pipelines with synthetic SAP extracts | [Project README](projects/haniftadjik/fabric-agentic-sap-ingestion/README.md) | [Public repo](https://github.com/Hanifff/fabric-agentic-sap-ingestion) |
-| AI features in Azure databases | Cosmos DB hybrid/vector search, PostgreSQL AI and graph queries, with a runnable demo app | [Project README](projects/haniftadjik/ai-features-in-azure-databases/README.md) | [Public repo](https://github.com/Hanifff/ai-features-in-azure-databases) |
-| Azure SQL authorization | Entra-group-driven row-level access, SQL tests and optional REST/GraphQL APIs with API Management | [Project README](projects/haniftadjik/azure-sql-rls-entra-groups/README.md) | [Public repo](https://github.com/Hanifff/azure-sql-rls-entra-groups) |
-| Fabric IQ Customer 360 | Compare data-agent reasoning with and without ontology on the same fictional customer data | [Project README](projects/haniftadjik/fabric-iq-c360/README.md) | [Public repo](https://github.com/Hanifff/fabric-iq-c360) |
-| Databricks Unity Catalog to Fabric | Governed data sharing, private-network prerequisites, sample data and deployment helpers | [Project README](projects/haniftadjik/databricks-uc-to-fabric/README.md) | [Public repo](https://github.com/Hanifff/databricks-uc-to-fabric) |
+| [Agentic SAP ingestion](https://microsoft.github.io/msft-norway-data-analytics-community/fabric-agentic-sap-ingestion/) | GitHub Copilot and the Fabric MCP server build metadata-driven ingestion pipelines that load synthetic SAP extracts into a bronze lakehouse. | Microsoft Fabric, Fabric Data Factory, GitHub Copilot | [Guide](projects/haniftadjik/fabric-agentic-sap-ingestion/README.md) · [Open in Codespaces](https://codespaces.new/microsoft/msft-norway-data-analytics-community?quickstart=1&devcontainer_path=.devcontainer%2Ffabric-agentic-sap-ingestion%2Fdevcontainer.json) · [Source repo](https://github.com/Hanifff/fabric-agentic-sap-ingestion) |
+| [AI features in Azure databases](https://microsoft.github.io/msft-norway-data-analytics-community/ai-features-in-azure-databases/) | Keyword, vector, hybrid and graph retrieval over the same synthetic tickets in Cosmos DB and PostgreSQL, with a Flask app that shows how retrieval changes grounded answers. | Azure Cosmos DB, Azure Database for PostgreSQL, Microsoft Foundry | [Guide](projects/haniftadjik/ai-features-in-azure-databases/README.md) · [Open in Codespaces](https://codespaces.new/microsoft/msft-norway-data-analytics-community?quickstart=1&devcontainer_path=.devcontainer%2Fai-features-in-azure-databases%2Fdevcontainer.json) · [Source repo](https://github.com/Hanifff/ai-features-in-azure-databases) |
+| [Azure SQL authorization](https://microsoft.github.io/msft-norway-data-analytics-community/azure-sql-rls-entra-groups/) | Database-enforced read and write access driven by Microsoft Entra groups, with SQL tests and optional REST and GraphQL APIs behind API Management. | Azure SQL, Microsoft Entra ID, Azure Functions, Azure API Management | [Guide](projects/haniftadjik/azure-sql-rls-entra-groups/README.md) · [Open in Codespaces](https://codespaces.new/microsoft/msft-norway-data-analytics-community?quickstart=1&devcontainer_path=.devcontainer%2Fazure-sql-rls-entra-groups%2Fdevcontainer.json) · [Source repo](https://github.com/Hanifff/azure-sql-rls-entra-groups) |
+| [Databricks Unity Catalog to Fabric](https://microsoft.github.io/msft-norway-data-analytics-community/databricks-uc-to-fabric/) | Govern synthetic tables with Unity Catalog policies in Azure Databricks, then share them with Fabric through a mirrored catalog and OneLake roles. | Azure Databricks, Microsoft Fabric, OneLake | [Guide](projects/haniftadjik/databricks-uc-to-fabric/README.md) · [Open in Codespaces](https://codespaces.new/microsoft/msft-norway-data-analytics-community?quickstart=1&devcontainer_path=.devcontainer%2Fdatabricks-uc-to-fabric%2Fdevcontainer.json) · [Source repo](https://github.com/Hanifff/databricks-uc-to-fabric) |
+| [Fabric IQ Customer 360](https://microsoft.github.io/msft-norway-data-analytics-community/fabric-iq-c360/) | Two data agents answer the same questions over the same fictional customer data, one with an ontology and one without, so you can compare their grounding. | Microsoft Fabric, Fabric IQ, Power BI | [Guide](projects/haniftadjik/fabric-iq-c360/README.md) · [Open in Codespaces](https://codespaces.new/microsoft/msft-norway-data-analytics-community?quickstart=1&devcontainer_path=.devcontainer%2Ffabric-iq-c360%2Fdevcontainer.json) · [Source repo](https://github.com/Hanifff/fabric-iq-c360) |
+| [Fabric IQ operations](https://microsoft.github.io/msft-norway-data-analytics-community/fabric-iq-samples/) | Planning, maintenance and procurement models, data agents, streaming telemetry and an Operations Hub Fabric App over synthetic Contoso operations data. | Microsoft Fabric, Fabric IQ, Real-Time Intelligence, Power BI | [Guide](projects/haniftadjik/fabric-iq-samples/README.md) · [Open in Codespaces](https://codespaces.new/microsoft/msft-norway-data-analytics-community?quickstart=1&devcontainer_path=.devcontainer%2Ffabric-iq-samples%2Fdevcontainer.json) · [Source repo](https://github.com/Hanifff/fabric-iq-samples) |
+<!-- catalogue:end -->
 
 Each project keeps its runnable tree under `code/`. Run commands from the documented
 project directory; do not run all demos from the repository root. Deployment scripts
@@ -63,10 +71,14 @@ msft-norway-data-analytics-community/
 ├── SECURITY.md
 ├── CONTRIBUTING.md
 │
+├── catalog/ (builds the demo catalogue site; see CONTRIBUTING.md)
+├── .devcontainer/ (generated Codespaces configurations, one per demo)
+│
 ├── projects/
 │   ├── [project-owner]/
 │   │   ├── [project-name]/
 │   │   │   ├── README.md (project overview)
+│   │   │   ├── demo.json (catalogue entry and Codespaces setup)
 │   │   │   ├── architecture/
 │   │   │   ├── code/
 │   │   │   ├── deployment/
@@ -105,6 +117,7 @@ Create your project following this structure:
 ```bash
 projects/[your-name]/[project-name]/
 ├── README.md
+├── demo.json
 ├── architecture/
 │   └── architecture-diagram.md or .svg
 ├── code/
@@ -114,6 +127,11 @@ projects/[your-name]/[project-name]/
 └── documentation/
     └── [detailed guides, decisions, learnings]
 ```
+
+`demo.json` describes the project for the [demo catalogue](https://microsoft.github.io/msft-norway-data-analytics-community/)
+and sets up its codespace. After adding or changing it, run `node catalog/build.mjs`
+(Node.js 20 or later) and commit the files it updates. See
+[Add Your Demo to the Catalogue](CONTRIBUTING.md#add-your-demo-to-the-catalogue).
 
 ### 2. **Project README Template**
 
@@ -216,19 +234,23 @@ docs: shared-resources - updated deployment guide
 
 ### **Pull Request Process**
 
-1. **Create a feature branch** from `develop`:
+1. **Create a feature branch** from `main`. Team members push branches to this
+   repository; everyone else works in a fork. See
+   [Choose How You Contribute](CONTRIBUTING.md#step-1-choose-how-you-contribute).
    ```bash
    git checkout -b projects/[your-name]/[feature-description]
    ```
 
-2. **Make your changes** in your designated folder
+2. **Make your changes** in your designated folder, then run `node catalog/build.mjs`
+   and commit the catalogue files it updates
 
 3. **Submit a Pull Request** with:
    - Clear description of changes
    - Link to related documentation
    - Testing/validation results (if applicable)
 
-4. **Request review** from at least one peer
+4. **Review** is requested from the code owners automatically, and Copilot reviews
+   every pull request
 
 5. **Address feedback** and merge after approval
 
