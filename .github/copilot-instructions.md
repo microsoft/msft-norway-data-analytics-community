@@ -10,6 +10,7 @@ These instructions apply to all Copilot-assisted changes in this repository.
 4. Ensure a Copilot agent review is requested automatically when a Pull Request is created.
 5. Never push directly to `main`. Administrators also merge through a Pull Request.
 6. Commit with the contributor's GitHub noreply address or another email verified on their GitHub account, so commits link to their profile.
+7. When adding or changing a project, keep its `demo.json` in step with the README, run `node catalog/build.mjs`, and commit the files it regenerates: the `README.md` catalogue table and the `devcontainer.json` files under `.devcontainer/`. Never edit those generated files by hand.
 
 ## Pull Request and Branch Rules
 

@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../catalog/demo.schema.json",
+  "title": "AI features in Azure databases",
+  "summary": "Keyword, vector, hybrid and graph retrieval over the same synthetic tickets in Cosmos DB and PostgreSQL, with a Flask app that shows how retrieval changes grounded answers.",
+  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "workloads": ["Azure Cosmos DB", "Azure Database for PostgreSQL", "Microsoft Foundry"],
+  "tags": ["Vector search", "Hybrid search", "pgvector", "Apache AGE", "Terraform", "Flask"],
+  "deploysTo": "An isolated Azure subscription or resource group",
+  "tryWithoutCloud": "Syntax and compile checks run locally, and the notebook keeps sample outputs you can read offline.",
+  "prerequisites": [
+    "Bash, Python 3.12, Azure CLI and Terraform 1.9 or later. The codespace has all of them.",
+    "An Azure subscription where you are Owner, or Contributor plus a role-assignment administrator",
+    "Quota in your region for the embedding and chat model deployments in `variables.tf`"
+  ],
+  "cost": "PostgreSQL (GP_Standard_D4ds_v5, 32 GiB), Cosmos DB autoscale up to 5,000 RU/s and metered Foundry inference incur charges even for a small demo. Review the Terraform plan before you approve it.",
+  "steps": [
+    {
+      "title": "Run the offline checks",
+      "run": "bash -n scripts/setup.sh\npython -m compileall -q app tools"
+    },
+    {
+      "title": "Deploy and load the data",
+      "text": "Terraform asks you to approve the plan. Use a unique lowercase prefix of 2 to 12 letters or digits.",
+      "run": "az login --use-device-code\naz account set --subscription \"<your-subscription-id>\"\nbash scripts/setup.sh --location swedencentral --prefix aidb --no-run"
+    },
+    {
+      "title": "Start the app",
+      "text": "Open the forwarded port 5000. Compare the exact code ERR-5012 with a paraphrase such as “equipment shaking when running hard”.",
+      "run": "source .venv/bin/activate\npython -m tools.preflight\npython -m app.app"
+    },
+    {
+      "title": "Clean up",
+      "text": "This deletes the demo resources and data.",
+      "run": "terraform -chdir=infra/terraform destroy"
+    }
+  ],
+  "source": "https://github.com/Hanifff/ai-features-in-azure-databases",
+  "codespaces": {
+    "tools": ["azure-cli", "terraform", "jupyter"],
+    "setup": "python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
+    "ports": [{ "port": 5000, "label": "Demo app" }]
+  }
+}

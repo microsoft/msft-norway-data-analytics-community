@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../catalog/demo.schema.json",
+  "title": "Fabric IQ operations",
+  "summary": "Planning, maintenance and procurement models, data agents, streaming telemetry and an Operations Hub Fabric App over synthetic Contoso operations data.",
+  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "workloads": ["Microsoft Fabric", "Fabric IQ", "Real-Time Intelligence", "Power BI"],
+  "tags": ["Data agents", "Direct Lake", "Eventstream", "Eventhouse", "Fabric Apps", "React"],
+  "deploysTo": "A disposable Fabric workspace on active capacity",
+  "tryWithoutCloud": "Unit tests, data checks and a simulated Operations Hub preview run without signing in.",
+  "prerequisites": [
+    "Python 3.12 and Azure CLI for deployment, and Node.js 22.12+ or 24 for the app. The codespace has all of them.",
+    "A disposable Fabric workspace on active capacity, where you have Contributor or higher",
+    "Read and Build on the semantic models, and tenant settings that allow Data Agents and Execute Queries",
+    "Capacity administrator or contributor access, for the capacity preflight",
+    "Fabric Apps and the relevant preview services enabled and available in your region"
+  ],
+  "cost": "Deployment, Spark, OneLake, streaming, apps and optional Foundry or Application Insights resources can incur charges. Stopping local scripts does not stop capacity billing.",
+  "steps": [
+    {
+      "title": "Run the offline checks",
+      "text": "These need no sign-in or cloud resources.",
+      "run": ".venv/bin/python -m unittest discover -s tests\n.venv/bin/python tools/validate_silver_data.py\n.venv/bin/python tools/check_package.py\n.venv/bin/python tools/setup_workshop.py --check-local"
+    },
+    {
+      "title": "Preview the Operations Hub",
+      "text": "The preview uses in-memory samples and recorded agent answers. Open the forwarded port 5173, add `/preview.html` to the address, and press Ctrl+C to stop.",
+      "run": "(cd apps/operations-hub && npx vite --host 127.0.0.1)"
+    },
+    {
+      "title": "Deploy to your workspace",
+      "text": "This creates and changes Fabric items, and the foundation phase overwrites the sample tables. Read the full guide first; it also covers publishing the agents and deploying the app.",
+      "run": "az login --use-device-code\nexport WORKSPACE_ID=\"YOUR-WORKSPACE-GUID\"\n.venv/bin/python tools/setup_workshop.py --workspace-id \"$WORKSPACE_ID\" --phase foundation --confirm-data-replace\n.venv/bin/python tools/preflight.py --workspace-id \"$WORKSPACE_ID\"\n.venv/bin/python tools/setup_workshop.py --workspace-id \"$WORKSPACE_ID\" --phase streaming\n.venv/bin/python tools/verify_streaming.py --workspace-id \"$WORKSPACE_ID\" --seconds 120\n.venv/bin/python tools/setup_workshop.py --workspace-id \"$WORKSPACE_ID\" --phase agents"
+    }
+  ],
+  "source": "https://github.com/Hanifff/fabric-iq-samples",
+  "codespaces": {
+    "tools": ["azure-cli", "node"],
+    "setup": "python -m venv .venv && .venv/bin/python -m pip install -r requirements.txt && cd apps/operations-hub && npm ci",
+    "ports": [{ "port": 5173, "label": "Operations Hub preview" }]
+  }
+}
