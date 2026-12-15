@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../catalog/demo.schema.json",
+  "title": "Agentic SAP ingestion",
+  "summary": "GitHub Copilot and the Fabric MCP server build metadata-driven ingestion pipelines that load synthetic SAP extracts into a bronze lakehouse.",
+  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "workloads": ["Microsoft Fabric", "Fabric Data Factory", "GitHub Copilot"],
+  "tags": ["SAP", "MCP", "Pipelines", "Warehouse", "Metadata-driven"],
+  "deploysTo": "A dedicated Fabric DEV workspace on active capacity",
+  "tryWithoutCloud": "The unit tests mock every cloud call.",
+  "prerequisites": [
+    "Python 3.9 or later, Azure CLI and go-sqlcmd. The codespace has all of them.",
+    "An active Fabric capacity (the source used F8), and permission to create a workspace and assign it to the capacity",
+    "Contributor access for the demo items. Workspace role grants need an administrator.",
+    "For the agent workflow: VS Code with Copilot agent mode and the .NET 10 SDK, and an identity restricted to a dedicated DEV workspace"
+  ],
+  "cost": "Fabric capacity, storage and optional Logic App runs can incur charges. Use a small capacity and an isolated non-production workspace, and suspend a dedicated capacity when you finish.",
+  "steps": [
+    {
+      "title": "Run the offline tests",
+      "run": "python -m unittest discover -s tests -v"
+    },
+    {
+      "title": "Provision and load the sample",
+      "text": "Replace the placeholders first. The sample covers load dates from 2026-11-12 to 2026-11-18.",
+      "run": "az login --use-device-code --tenant \"<tenant-id>\"\npython scripts/fabric_env.py provision --capacity \"<capacity-name-or-id>\" --workspace-name \"Agentic SAP Demo - DEV\"\npython scripts/fabric_env.py upload-data\npython scripts/fabric_env.py control-db\npython scripts/fabric_env.py deploy-reference --no-run\npython scripts/fabric_env.py run pl_bronze_sap_master -p p_load_date=2026-11-12"
+    },
+    {
+      "title": "Check the results",
+      "run": "python scripts/fabric_env.py sql \"SELECT * FROM ctl.v_run_status ORDER BY started_at DESC\"\npython scripts/fabric_env.py sql --target lakehouse \"SELECT _LOAD_DATE, COUNT(*) FROM dbo.sap_s4_ekpo GROUP BY _LOAD_DATE\""
+    },
+    {
+      "title": "Let Copilot build a pipeline",
+      "text": "Choose File > Open Folder and open this project's `code` folder, so Copilot loads its instructions, skills and MCP servers. Then follow the agent setup in the technical README, and review each change before you approve writes or job runs."
+    }
+  ],
+  "source": "https://github.com/Hanifff/fabric-agentic-sap-ingestion",
+  "codespaces": {
+    "tools": ["azure-cli", "dotnet-10", "go-sqlcmd"]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../catalog/demo.schema.json",
+  "title": "Databricks Unity Catalog to Fabric",
+  "summary": "Govern synthetic tables with Unity Catalog policies in Azure Databricks, then share them with Fabric through a mirrored catalog and OneLake roles.",
+  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "workloads": ["Azure Databricks", "Microsoft Fabric", "OneLake"],
+  "tags": ["Unity Catalog", "Mirroring", "OneLake security", "Asset Bundles", "Private networking"],
+  "deploysTo": "Your Azure Databricks and Fabric workspaces, on networking and identities you prepare",
+  "tryWithoutCloud": "Only a syntax check of the deployment script runs locally.",
+  "prerequisites": [
+    "Azure Databricks Premium with Unity Catalog, private networking, ADLS Gen2 and approved serverless private endpoints",
+    "Synced Entra groups, a mirroring service principal, a Fabric capacity and workspace, and a gateway or access path",
+    "Bash and a Databricks CLI that supports Asset Bundles. The codespace has both.",
+    "Policy-Weaver, installed separately, with Python 3.10 or later"
+  ],
+  "cost": "Expect charges for Databricks serverless jobs, ADLS storage, private endpoints, the gateway, and Fabric capacity and Spark. There is no automated teardown.",
+  "steps": [
+    {
+      "title": "Check the deployment script",
+      "run": "bash -n scripts/deploy.sh"
+    },
+    {
+      "title": "Sign in to Databricks",
+      "text": "In a browser-based codespace, `databricks auth login` can't complete its sign-in, which returns to localhost. Sign in with the Azure CLI instead, and add a profile that only sets the workspace URL.",
+      "run": "az login --use-device-code\nprintf '[DEMO]\\nhost = https://<workspace>.azuredatabricks.net\\n' >> ~/.databrickscfg"
+    },
+    {
+      "title": "Deploy the Databricks side",
+      "text": "Answer the prompts with the DEMO profile, your workspace URL, an existing catalog, a dedicated schema and volume, and three synced groups.",
+      "run": "bash scripts/deploy.sh"
+    },
+    {
+      "title": "Mirror into Fabric",
+      "text": "Create a Mirrored Azure Databricks Catalog, run Policy-Weaver while the Unity Catalog policies are still attached, and check each test persona's access before you run the gold notebook. The full guide explains each step and its risks."
+    }
+  ],
+  "source": "https://github.com/Hanifff/databricks-uc-to-fabric",
+  "codespaces": {
+    "tools": ["azure-cli", "databricks-cli"]
+  }
+}

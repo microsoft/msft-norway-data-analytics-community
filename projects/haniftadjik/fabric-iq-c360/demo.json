@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../catalog/demo.schema.json",
+  "title": "Fabric IQ Customer 360",
+  "summary": "Two data agents answer the same questions over the same fictional customer data, one with an ontology and one without, so you can compare their grounding.",
+  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "workloads": ["Microsoft Fabric", "Fabric IQ", "Power BI"],
+  "tags": ["Ontology", "Data agents", "Direct Lake", "Git integration", "Notebooks"],
+  "deploysTo": "Your Fabric workspace, through Git integration with your own copy of this repository",
+  "tryWithoutCloud": "You can inspect the sample data and notebooks locally. Nothing runs without Fabric.",
+  "prerequisites": [
+    "A Fabric workspace on active capacity, and workspace admin rights to connect Git integration",
+    "Contributor or higher, Read and Build on the semantic model, and the Data Agents, ontology and evaluation previews available in your tenant and region",
+    "A fork or copy of this repository that you control"
+  ],
+  "cost": "Spark, storage, capacity, agents and evaluation consume paid resources. Git import alone does not populate the tables.",
+  "steps": [
+    {
+      "title": "Inspect the sample data",
+      "text": "Expect 60 customers, 304 dates, 120 sites and 36,480 daily facts.",
+      "run": "for f in data/silver/*.csv; do echo \"$f: $(( $(wc -l < \"$f\") - 1 )) rows\"; done"
+    },
+    {
+      "title": "Connect your workspace to Git",
+      "text": "Fork the repository. In Workspace settings > Git integration, select your fork and the branch with this project, set the Git folder to `projects/haniftadjik/fabric-iq-c360/code/src/fabric`, and update all. Then rebind the imported items as the full guide describes.",
+      "link": { "label": "Fork the repository", "url": "https://github.com/microsoft/msft-norway-data-analytics-community/fork" }
+    },
+    {
+      "title": "Load and build the data",
+      "text": "Upload the four CSV files to the Silver lakehouse's `Files/seed` folder. Then run the load, Silver metadata, Gold transform and Gold metadata notebooks, one at a time."
+    },
+    {
+      "title": "Configure and compare the agents",
+      "text": "Point the agent configuration notebook at your fork and run it once for each agent. Publish both agents, then run the evaluation notebook on explicitly dated questions."
+    }
+  ],
+  "source": "https://github.com/Hanifff/fabric-iq-c360",
+  "codespaces": {}
+}

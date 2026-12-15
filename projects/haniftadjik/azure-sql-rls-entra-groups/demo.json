@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../catalog/demo.schema.json",
+  "title": "Azure SQL authorization",
+  "summary": "Database-enforced read and write access driven by Microsoft Entra groups, with SQL tests and optional REST and GraphQL APIs behind API Management.",
+  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "workloads": ["Azure SQL", "Microsoft Entra ID", "Azure Functions", "Azure API Management"],
+  "tags": ["Row-level security", "Token passthrough", "GraphQL", ".NET"],
+  "deploysTo": "A disposable Azure resource group and Entra test groups",
+  "tryWithoutCloud": "Script syntax checks and the .NET builds run locally.",
+  "prerequisites": [
+    "Bash, Azure CLI and the .NET 8 SDK. The codespace has all of them.",
+    "Permission to create the resource group, SQL server and database, and optionally Function Apps, storage, Application Insights and API Management",
+    "Directory rights to read users and manage security groups. Real end-to-end tests also need two ordinary, non-admin Entra users."
+  ],
+  "cost": "SQL defaults to Basic. The optional App Service plan is B1, and API Management is Developer tier, the largest cost, taking 30 to 45 minutes to provision. Start with `--sql-only`.",
+  "steps": [
+    {
+      "title": "Run the local checks",
+      "run": "bash -n setup.sh\nfor script in infra/*.sh; do bash -n \"$script\"; done\ndotnet build infra/sqlrunner/sqlrunner.csproj -c Release"
+    },
+    {
+      "title": "Configure and deploy the database",
+      "text": "Deployment creates resources without asking again, so choose unique names.",
+      "run": "az login --use-device-code\naz account set --subscription \"<your-subscription-id>\"\nbash setup.sh\ncd infra\nbash deploy.sh --sql-only"
+    },
+    {
+      "title": "Run the demos",
+      "text": "Run these in `code/infra`. Read filtering is off by default, and `readwrite` turns it on.",
+      "run": "bash demo.sh\nbash demo.sh readwrite\nbash demo.sh compare\nbash demo.sh access"
+    },
+    {
+      "title": "Clean up",
+      "text": "From `code/infra`. This removes the whole resource group and the demo Entra groups.",
+      "run": "bash destroy.sh --wait"
+    }
+  ],
+  "source": "https://github.com/Hanifff/azure-sql-rls-entra-groups",
+  "codespaces": {
+    "tools": ["azure-cli", "dotnet-8"],
+    "packages": ["uuid-runtime", "zip"],
+    "setup": "dotnet build infra/sqlrunner/sqlrunner.csproj -c Release"
+  }
+}
