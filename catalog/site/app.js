@@ -113,16 +113,6 @@
   clear.addEventListener('click', reset);
   emptyClear.addEventListener('click', reset);
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
-    const target = event.target;
-    if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) {
-      return;
-    }
-    event.preventDefault();
-    search.focus();
-  });
-
   filters.hidden = false;
   document.getElementById('catalogue').classList.add('with-filters');
   apply();

@@ -209,7 +209,7 @@ h1 {
 
 .search input {
   width: 100%;
-  padding: 1rem 3.25rem;
+  padding: 1rem 1.25rem 1rem 3.25rem;
   border: 0;
   border-radius: 14px;
   background: #ffffff;
@@ -220,19 +220,6 @@ h1 {
 }
 
 .search input::placeholder { color: #626a73; }
-
-.search kbd {
-  position: absolute;
-  top: 50%;
-  right: 1rem;
-  padding: 0.05rem 0.5rem;
-  border: 1px solid #d0d5db;
-  border-radius: 6px;
-  background: #f6f8fa;
-  color: #4f555c;
-  font: 0.8rem var(--mono);
-  transform: translateY(-50%);
-}
 
 .stats {
   display: flex;
@@ -834,8 +821,6 @@ h1 {
 
 @media (max-width: 640px) {
   .launch-options { grid-template-columns: minmax(0, 1fr); }
-  .search kbd { display: none; }
-  .search input { padding-right: 1rem; }
   .chip-row {
     flex-wrap: nowrap;
     width: calc(100% + 2.5rem);

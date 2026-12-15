@@ -282,8 +282,9 @@ export function discoverProjects(root, schema) {
           continue;
         }
         const problems = validate(schema, manifest);
-        const workdir = manifest.codespaces?.workdir ?? 'code';
-        if (manifest.codespaces && !problems.length && !fs.statSync(path.join(abs, workdir), { throwIfNoEntry: false })?.isDirectory()) {
+        // Only a valid manifest is read further; it may even be null, which validate() rejects.
+        const workdir = problems.length ? null : (manifest.codespaces?.workdir ?? 'code');
+        if (workdir && manifest.codespaces && !fs.statSync(path.join(abs, workdir), { throwIfNoEntry: false })?.isDirectory()) {
           problems.push(`codespaces.workdir: ${dir}/${workdir} is not a folder`);
         }
         if (problems.length) {
@@ -632,7 +633,6 @@ export function renderIndex(projects) {
       <label class="visually-hidden" for="search">Search demos</label>
       ${icon('search')}
       <input id="search" type="search" placeholder="Search by name, product or technique" autocomplete="off" spellcheck="false">
-      <kbd aria-hidden="true">/</kbd>
     </div>
     <ul class="stats" aria-label="Catalogue at a glance">
       <li><strong>${projects.length}</strong> ${projects.length === 1 ? 'demo' : 'demos'}</li>

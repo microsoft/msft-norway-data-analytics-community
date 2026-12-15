@@ -176,6 +176,8 @@ test('discovery lists README folders, falls back without demo.json and rejects i
     'projects/anna/readme-only/README.md': '# Readme only\n\nA demo described only by its README file.\n',
     'projects/anna/broken/README.md': '# Broken\n',
     'projects/anna/broken/demo.json': JSON.stringify({ ...minimal, workloads: [] }),
+    'projects/anna/null/README.md': '# Null\n',
+    'projects/anna/null/demo.json': 'null',
     'projects/anna/empty/notes.txt': 'no README',
   });
   const { projects, errors, warnings } = discoverProjects(root, schema);
@@ -186,7 +188,10 @@ test('discovery lists README folders, falls back without demo.json and rejects i
       ['Sample demo', minimal.summary, true],
     ],
   );
-  assert.deepEqual(errors, [{ file: 'projects/anna/broken/demo.json', message: 'workloads needs at least 1 item' }]);
+  assert.deepEqual(errors, [
+    { file: 'projects/anna/broken/demo.json', message: 'workloads needs at least 1 item' },
+    { file: 'projects/anna/null/demo.json', message: 'demo.json must be an object' },
+  ]);
   assert.deepEqual(
     warnings.map((warning) => warning.file),
     ['projects/anna/empty', 'projects/anna/readme-only/README.md'],
