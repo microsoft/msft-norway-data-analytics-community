@@ -104,6 +104,7 @@ test('a Codespaces configuration installs the requested tools and opens the proj
       ports: [{ port: 5000, label: 'App' }],
     },
   });
+  assert.deepEqual(config.build, { dockerfile: '../Dockerfile' });
   assert.deepEqual(config.features['ghcr.io/devcontainers/features/dotnet:2'], { version: '10.0', additionalVersions: '8.0' });
   assert.equal(config.onCreateCommand, 'bash .devcontainer/install-tools.sh --apt zip go-sqlcmd');
   assert.equal(config.postCreateCommand, "cd 'projects/anna/sales demo/code' && npm ci");
@@ -121,7 +122,7 @@ test('a Codespaces configuration installs the requested tools and opens the proj
 test('the README table is replaced between the markers and nowhere else', () => {
   const project = {
     title: 'A | B',
-    summary: 'Uses <b>HTML</b>.',
+    summary: 'Uses <b>HTML</b>, a\\|b.',
     workloads: ['Azure SQL'],
     dir: 'projects/anna/demo',
     pageUrl: 'https://example.org/demo/',
@@ -131,7 +132,7 @@ test('the README table is replaced between the markers and nowhere else', () => 
   const readme = `Intro\n${README_START}\nold table\n${README_END}\nOutro\n`;
   const updated = updateReadme(readme, [project]);
   assert.match(updated, /^Intro\n<!-- catalogue:start -->\n\| Demo \|/);
-  assert.match(updated, /\| \[A \\\| B\]\(https:\/\/example\.org\/demo\/\) \| Uses &lt;b>HTML&lt;\/b>\. \| Azure SQL \|/);
+  assert.ok(updated.includes('| [A \\| B](https://example.org/demo/) | Uses &lt;b>HTML&lt;/b>, a\\\\\\|b. | Azure SQL |'), updated);
   assert.match(updated, /<!-- catalogue:end -->\nOutro\n$/);
   assert.equal(updateReadme(updated, [project]), updated);
   assert.throws(() => updateReadme('No markers', [project]), /must contain/);

@@ -72,7 +72,7 @@ msft-norway-data-analytics-community/
 ├── CONTRIBUTING.md
 │
 ├── catalog/ (builds the demo catalogue site; see CONTRIBUTING.md)
-├── .devcontainer/ (generated Codespaces configurations, one per demo)
+├── .devcontainer/ (Codespaces: a shared Dockerfile and a generated configuration per demo)
 │
 ├── projects/
 │   ├── [project-owner]/

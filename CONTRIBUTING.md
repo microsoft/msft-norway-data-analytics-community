@@ -212,7 +212,7 @@ node catalog/build.mjs
 node catalog/build.mjs --serve
 ```
 
-The build regenerates the demo table in `README.md` and the configurations in `.devcontainer/`. Commit them with your demo, and don't edit them by hand; the pull request check fails if they're out of date. If they conflict with someone else's merged demo, merge `main` into your branch, run `node catalog/build.mjs` again and commit the result.
+The build regenerates the demo table in `README.md` and the `devcontainer.json` files in `.devcontainer/`. Commit them with your demo, and don't edit them by hand; the pull request check fails if they're out of date. If they conflict with someone else's merged demo, merge `main` into your branch, run `node catalog/build.mjs` again and commit the result.
 
 ---
 
