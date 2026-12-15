@@ -1,7 +1,7 @@
 # Fabric IQ: planning, maintenance and procurement
 
 **Owner:** Hanif Tadjik — haniftadjik@microsoft.com  
-**Last updated:** 2026-12-11  
+**Last updated:** 2026-12-15  
 **Status:** Demonstration only; not production-ready or a supported product.
 
 ## Overview and architecture
@@ -46,7 +46,7 @@ The batch snapshot is dated 2026-10-08; only the telemetry producer is live.
 
 ## Prerequisites, permissions and costs
 
-- Python 3.12 and Azure CLI for deployment; Node.js 20.19+, 22.12+ or 24 for the app.
+- Python 3.12 and Azure CLI for deployment; Node.js 22.12+ or 24 for the app.
 - A disposable workspace on active Fabric capacity, with Contributor or higher access.
 - Read/Build on the semantic models; tenant settings allowing Data Agents and Execute
   Queries. The capacity preflight also requires capacity administrator/contributor access.
@@ -125,7 +125,7 @@ My Workspace. Load synthetic app rows through **Approvals → Load sample data**
   Preserve synthetic-only data. See [sample security guidance](code/SECURITY.md) and
   [community security policy](../../../SECURITY.md).
 - Missing Python modules: use the same virtual environment for installation and tests.
-  Unsupported Node engine: switch to Node 24, 22.12+ or 20.19+, not Node 26.
+  Unsupported Node engine: switch to Node 24 or 22.12+, not Node 20 or 26.
 - Windows long-path errors: use a shorter clone path or enable Git long paths for your
   own checkout. Keep long Fabric item paths intact; do not flatten them.
 - Refresh authentication failures: sign in under the model's **Gateway and cloud
@@ -162,8 +162,19 @@ My Workspace. Load synthetic app rows through **Approvals → Load sample data**
 - With the pinned Python packages the data generator reproduces every table; the
   synced version changes only three supplier and manufacturer names.
 
+### Sync validation (2026-12-15)
+
+- An override lifts `tedious` to 20.4.1 or later under the Rayfin CLI, which pins 19.2
+  and is affected by GHSA-2mw9-3rwf-qwcg. `tedious` 20 and `tar` 8 need Node 22, so the
+  app now needs Node 22.12+ or 24; Node 20 has reached end of life.
+- Operations Hub: 29 tests passed, TypeScript check and Vite build passed. On Node 22
+  the Rayfin CLI runs with `tedious` 20.5.0.
+- Python on Linux with a fresh virtual environment: 34 unit tests, the silver data
+  validation, the package guard and `setup_workshop.py --check-local` passed, and the
+  local Operations Hub preview served its simulated data.
+
 Imported from [Hanifff/fabric-iq-samples](https://github.com/Hanifff/fabric-iq-samples),
-commit `dd361c9fa7b67d02323236c2fb269adb126839c2`. Source licenses and internal
+commit `79fe1834f9d5d7308057f4902eac556cca8045a1`. Source licenses and internal
 structure are preserved. No blogs, articles, slides, personal delivery notes, Office/PDF
 documents, Git history or dependency caches are part of the import.
 
