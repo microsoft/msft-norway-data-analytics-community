@@ -5,7 +5,7 @@
   "description": "Describes one project for the demo catalogue site, the README table and the project's GitHub Codespaces environment. Save it as demo.json next to the project's README.md, then run node catalog/build.mjs.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["title", "summary", "owner", "workloads"],
+  "required": ["title", "summary", "author", "workloads"],
   "properties": {
     "$schema": {
       "type": "string"
@@ -22,7 +22,8 @@
       "minLength": 20,
       "maxLength": 220
     },
-    "owner": {
+    "author": {
+      "description": "The person who wrote the demo, credited by name on its page.",
       "type": "object",
       "additionalProperties": false,
       "required": ["name", "github"],
@@ -33,7 +34,7 @@
           "maxLength": 80
         },
         "github": {
-          "description": "GitHub username of the owner.",
+          "description": "GitHub username of the author.",
           "type": "string",
           "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
         }

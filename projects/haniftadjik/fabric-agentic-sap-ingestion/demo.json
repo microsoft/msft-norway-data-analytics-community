@@ -2,7 +2,7 @@
   "$schema": "../../../catalog/demo.schema.json",
   "title": "Agentic SAP ingestion",
   "summary": "GitHub Copilot and the Fabric MCP server build metadata-driven ingestion pipelines that load synthetic SAP extracts into a bronze lakehouse.",
-  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "author": { "name": "Hanif Tadjik", "github": "Hanifff" },
   "workloads": ["Microsoft Fabric", "Fabric Data Factory", "GitHub Copilot"],
   "tags": ["SAP", "MCP", "Pipelines", "Warehouse", "Metadata-driven"],
   "deploysTo": "A dedicated Fabric DEV workspace on active capacity",

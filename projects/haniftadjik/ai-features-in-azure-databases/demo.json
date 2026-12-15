@@ -2,7 +2,7 @@
   "$schema": "../../../catalog/demo.schema.json",
   "title": "AI features in Azure databases",
   "summary": "Keyword, vector, hybrid and graph retrieval over the same synthetic tickets in Cosmos DB and PostgreSQL, with a Flask app that shows how retrieval changes grounded answers.",
-  "owner": { "name": "Hanif Tadjik", "github": "Hanifff" },
+  "author": { "name": "Hanif Tadjik", "github": "Hanifff" },
   "workloads": ["Azure Cosmos DB", "Azure Database for PostgreSQL", "Microsoft Foundry"],
   "tags": ["Vector search", "Hybrid search", "pgvector", "Apache AGE", "Terraform", "Flask"],
   "deploysTo": "An isolated Azure subscription or resource group",
