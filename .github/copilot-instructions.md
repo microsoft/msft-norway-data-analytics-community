@@ -14,7 +14,7 @@ These instructions apply to all Copilot-assisted changes in this repository.
 
 ## Audience
 
-- `README.md` and the catalogue website are for everyone. Don't add contributor instructions or invitations to contribute there.
+- `README.md` and the catalogue website are for everyone. Don't add contributor instructions there. The home page has one invitation, for Microsoft employees, which links to `CONTRIBUTING.md`; don't add others.
 - `CONTRIBUTING.md` is for Microsoft employees, the only people who can add projects.
 
 ## Ownership
