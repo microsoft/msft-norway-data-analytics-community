@@ -635,7 +635,10 @@ export function renderIndex(projects) {
     <p class="eyebrow">Microsoft Norway · Data &amp; Analytics Community</p>
     <h1>Demo <span class="ms-gradient-text">catalogue</span></h1>
     <p class="lede">Hands-on demos for Microsoft Fabric, Azure data and AI, shared by the community. Pick one, open a ready-made environment in GitHub Codespaces, and follow the quick start.</p>
-    <p class="hero-note">A community for all data solution engineers and cloud solution architects at Microsoft Norway, created by ${esc(REPO_OWNER.name)}. <a href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">Join us and share your demos</a>.</p>
+    <div class="hero-note">
+      <p>A community for all data solution engineers and cloud solution architects at Microsoft Norway, created by <a href="${esc(REPO_OWNER.linkedin)}">${esc(REPO_OWNER.name)}</a>.</p>
+      <p><a href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">Join us and share your demos</a>.</p>
+    </div>
     <div class="search" role="search">
       <label class="visually-hidden" for="search">Search demos</label>
       ${icon('search')}
