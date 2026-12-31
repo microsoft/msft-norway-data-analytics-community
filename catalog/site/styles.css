@@ -472,37 +472,6 @@ h1 {
   font-weight: 700;
 }
 
-.contribute {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  overflow: hidden;
-  margin-top: 1.25rem;
-  padding: 1.6rem 1.8rem;
-  border-radius: var(--radius);
-  background: var(--hero);
-  color: var(--hero-text);
-}
-
-.contribute::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(24rem 14rem at 100% 0%, rgb(255 185 0 / 30%), transparent 70%),
-    radial-gradient(22rem 14rem at 0% 120%, rgb(127 186 0 / 26%), transparent 70%);
-}
-
-.contribute :focus-visible { outline-color: #ffffff; }
-.contribute h3 { margin: 0; font-size: 1.2rem; }
-.contribute p { max-width: 44rem; margin: 0.35rem 0 0; color: var(--hero-muted); }
-.contribute code { border-color: rgb(255 255 255 / 18%); background: rgb(255 255 255 / 10%); color: #ffffff; }
-
 /* Buttons */
 
 .btn {
