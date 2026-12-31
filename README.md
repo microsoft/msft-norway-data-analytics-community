@@ -3,7 +3,7 @@
 **A collaborative repository for Data and Analytics Solution Engineers and Cloud Solution Architects in Microsoft Norway**
 
 Anyone can browse, run and reuse the demos, and report problems. Only Microsoft employees
-can add projects, and pull requests from others aren't accepted.
+can [add projects](CONTRIBUTING.md), and pull requests from others aren't accepted.
 
 ---
 
@@ -117,7 +117,6 @@ msft-norway-data-analytics-community/
 - **Found a bug?** Open an issue with the **Bug** form (`[BUG]` tag)
 - **Have feedback?** Open an issue with the **Feedback** form (`[FEEDBACK]` tag)
 - **Found a security vulnerability?** Do not open an issue; follow [SECURITY.md](SECURITY.md)
-- **Microsoft employee with a demo to share?** See [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ---
 
