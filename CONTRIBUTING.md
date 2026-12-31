@@ -118,6 +118,8 @@ The `protect-main` ruleset enforces this on `main`:
 - CodeQL results and secret scanning alerts must be clean before merging.
 - Force pushes and deletion of `main` are blocked.
 
+The `Daily triage` workflow runs every morning and tells the maintainer about new pull requests and issues. It also closes the ones bots opened, unless someone has picked them up: comment on one, or assign it, to keep it open. Notices from the Microsoft policy bot always stay open.
+
 Reference: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide
 
 ---
