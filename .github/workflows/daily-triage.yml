@@ -1,0 +1,151 @@
+# Triages open pull requests and issues every morning without anyone signed in. It closes what
+# bots opened and reports what people opened, in the run summary and, when the
+# TEAMS_WEBHOOK_URL secret holds a Teams Workflows webhook, in Teams.
+name: Daily triage
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+      timezone: Europe/Oslo
+  workflow_dispatch:
+
+permissions:
+  actions: read # finds the previous run
+  contents: read
+  issues: write
+  pull-requests: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  triage:
+    name: Triage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # A bot's pull request or issue stays open once a person comments on it, reviews it, commits
+      # to it or is assigned. Notices from Microsoft's policy bot also stay open and are reported,
+      # because the repository can be archived if nobody answers them. The query takes the newest
+      # 100 of each, so new ones are always seen and a longer backlog clears over the next runs.
+      - name: Sort open pull requests and issues
+        env:
+          MAINTAINER: Hanifff
+          POLICY_BOT: microsoft-github-policy-service
+        run: |
+          since=$(gh run list --workflow daily-triage.yml --status success --limit 1 \
+            --json createdAt --jq '.[0].createdAt // ""')
+
+          gh api graphql -F owner='{owner}' -F repo='{repo}' -f query='
+            query($owner: String!, $repo: String!) {
+              repository(owner: $owner, name: $repo) {
+                pullRequests(states: OPEN, first: 100, orderBy: {field: CREATED_AT, direction: DESC}) {
+                  nodes {
+                    number title url createdAt
+                    author { login __typename }
+                    assignees(first: 1) { nodes { login } }
+                    comments(first: 100) { totalCount nodes { author { __typename } } }
+                    reviews(first: 100) { totalCount nodes { author { __typename } } }
+                    commits(first: 100) {
+                      totalCount
+                      nodes {
+                        commit {
+                          authors(first: 10) { nodes { user { login } } }
+                          committer { name user { login } }
+                        }
+                      }
+                    }
+                  }
+                }
+                issues(states: OPEN, first: 100, orderBy: {field: CREATED_AT, direction: DESC}) {
+                  nodes {
+                    number title url createdAt
+                    author { login __typename }
+                    assignees(first: 1) { nodes { login } }
+                    comments(first: 100) { totalCount nodes { author { __typename } } }
+                  }
+                }
+              }
+            }' |
+            jq --arg since "$since" --arg maintainer "$MAINTAINER" --arg policy_bot "$POLICY_BOT" '
+              def by_person: .author.__typename != "Bot";
+              def by_policy_bot: .author.login == $policy_bot;
+              # When there is more activity than the query returned, assume a person is involved.
+              # GitHub is the committer of commits made on its website or through its API.
+              def picked_up:
+                .assignees.nodes != []
+                or any(.comments, .reviews, .commits | values; .totalCount > 100)
+                or any(.comments.nodes[], .reviews.nodes[]?; by_person)
+                or any(.commits.nodes[]?.commit
+                  | .authors.nodes[], (.committer | select(.name != "GitHub"));
+                  .user.login // "" | endswith("[bot]") | not);
+              # Anyone can write a title, so drop the characters that make links and HTML.
+              def line($label):
+                "[\($label) #\(.number)](\(.url)) by \(.author.login // "ghost"): "
+                + (.title | gsub("[][<>]"; ""));
+
+              [
+                (.data.repository.pullRequests.nodes[] | . + {kind: "pr", line: line("Pull request")}),
+                (.data.repository.issues.nodes[] | . + {kind: "issue", line: line("Issue")})
+              ]
+              | {
+                  close: map(select((by_person or by_policy_bot or picked_up) | not)),
+                  report: map(select(
+                    .createdAt > $since
+                    and (by_policy_bot or (by_person and .author.login != $maintainer))
+                  ))
+                }' > "$RUNNER_TEMP/plan.json"
+
+          jq -r '"\(.close | length) to close, \(.report | length) new to report."' \
+            "$RUNNER_TEMP/plan.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Close what bots opened
+        env:
+          COMMENT: >-
+            Closed because a bot opened this and nobody has picked it up. To keep it open,
+            reopen it and leave a comment.
+        run: |
+          status=0
+          while IFS=$'\t' read -r kind number line; do
+            case $kind in
+              pr) gh pr close "$number" --comment "$COMMENT" ;;
+              issue) gh issue close "$number" --comment "$COMMENT" --reason "not planned" ;;
+            esac && echo "- Closed $line" >> "$GITHUB_STEP_SUMMARY" || status=1
+          done < <(jq -r '.close[] | [.kind, .number, .line] | @tsv' "$RUNNER_TEMP/plan.json")
+          exit "$status"
+
+      - name: Report what people opened
+        if: ${{ !cancelled() }}
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+        run: |
+          jq -r '.report[] | "- New: \(.line)"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_STEP_SUMMARY"
+
+          # A manual run always posts, to test the Teams link.
+          if [ -n "$TEAMS_WEBHOOK_URL" ] && { [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] ||
+            jq -e '.report != []' "$RUNNER_TEMP/plan.json" > /dev/null; }; then
+            jq --arg repo "$GH_REPO" '{
+              type: "message",
+              attachments: [{
+                contentType: "application/vnd.microsoft.card.adaptive",
+                contentUrl: null,
+                content: {
+                  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                  type: "AdaptiveCard",
+                  version: "1.2",
+                  body: [
+                    {
+                      type: "TextBlock", weight: "Bolder", wrap: true,
+                      text: (if .report == [] then "Nothing new in \($repo)" else "New in \($repo)" end)
+                    },
+                    (.report[] | {type: "TextBlock", text: .line, wrap: true})
+                  ]
+                }
+              }]
+            }' "$RUNNER_TEMP/plan.json" |
+              curl --fail-with-body --silent --show-error --retry 3 --json @- "$TEAMS_WEBHOOK_URL"
+          fi
