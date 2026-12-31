@@ -15,7 +15,11 @@ import { fileURLToPath } from 'node:url';
 
 export const REPO = 'microsoft/msft-norway-data-analytics-community';
 // Owns and maintains the repository and the catalogue, whoever contributes the demos.
-export const REPO_OWNER = { name: 'Hanif Tadjik', github: 'Hanifff' };
+export const REPO_OWNER = {
+  name: 'Hanif Tadjik',
+  email: 'haniftadjik@microsoft.com',
+  linkedin: 'https://www.linkedin.com/in/hanif-tadjik/',
+};
 export const SITE_URL = 'https://microsoft.github.io/msft-norway-data-analytics-community/';
 export const README_START = '<!-- catalogue:start -->';
 export const README_END = '<!-- catalogue:end -->';
@@ -568,7 +572,7 @@ ${body}
   <div class="wrap footer-grid">
     <div>
       <p class="footer-title">Microsoft Norway Data &amp; Analytics Community</p>
-      <p>Maintained by <a href="https://github.com/${REPO_OWNER.github}">${esc(REPO_OWNER.name)}</a>, with demos shared by the community.</p>
+      <p>Contact ${esc(REPO_OWNER.name)} by <a href="mailto:${esc(REPO_OWNER.email)}">email</a> or connect on <a href="${esc(REPO_OWNER.linkedin)}">LinkedIn</a>.</p>
       <p>Demos use synthetic data. They are not production-ready or supported Microsoft products.</p>
     </div>
     <nav aria-label="Footer">
