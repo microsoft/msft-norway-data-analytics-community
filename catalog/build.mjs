@@ -574,7 +574,6 @@ ${body}
     <nav aria-label="Footer">
       <ul>
         <li><a href="https://github.com/${REPO}">GitHub repository</a></li>
-        <li><a href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">Contribute a demo</a></li>
         <li><a href="https://go.microsoft.com/fwlink/?LinkId=521839">Privacy &amp; cookies</a></li>
         <li><a href="https://www.microsoft.com/legal/terms-of-use">Terms of use</a></li>
         <li><a href="https://www.microsoft.com/trademarks">Trademarks</a></li>
@@ -671,13 +670,6 @@ ${projects.map(card).join('\n')}
       <li class="how-step c-green"><span class="how-num" aria-hidden="true">2</span><h3>Open it in Codespaces</h3><p>One click gives you VS Code in the browser with the demo's tools and dependencies installed. Or download only that demo.</p></li>
       <li class="how-step c-blue"><span class="how-num" aria-hidden="true">3</span><h3>Follow the quick start</h3><p>Run the offline checks first, then deploy into your own workspace or subscription when you're ready.</p></li>
     </ol>
-    <div class="contribute">
-      <div>
-        <h3>Share your own demo</h3>
-        <p>Add a folder under <code>projects/</code> with a README and a <code>demo.json</code>. It appears here once your pull request is merged.</p>
-      </div>
-      <a class="btn btn-accent" href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">Read the contribution guide</a>
-    </div>
   </section>
 </main>`;
   return page({

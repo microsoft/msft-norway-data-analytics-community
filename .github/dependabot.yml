@@ -1,0 +1,35 @@
+# Stops Dependabot opening pull requests. Demos are fixed in their source repositories first,
+# then copied here. Security alerts still show in the Security tab.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["**/*"]
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0 # no version updates
+    ignore:
+      - dependency-name: "*" # no security updates
+
+  - package-ecosystem: nuget
+    directories: ["**/*"]
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "*"
+
+  - package-ecosystem: pip
+    directories: ["**/*"]
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "*"

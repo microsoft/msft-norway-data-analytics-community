@@ -1,5 +1,5 @@
 name: Question
-description: Ask about a demo, a pattern or how to contribute.
+description: Ask about a demo or a pattern.
 title: "[QUESTION] "
 labels: ["question"]
 body:

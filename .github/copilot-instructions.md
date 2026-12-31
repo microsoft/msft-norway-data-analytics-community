@@ -12,6 +12,11 @@ These instructions apply to all Copilot-assisted changes in this repository.
 6. Commit with the contributor's GitHub noreply address or another email verified on their GitHub account, so commits link to their profile.
 7. When adding or changing a project, keep its `demo.json` in step with the README, run `node catalog/build.mjs`, and commit the files it regenerates: the `README.md` catalogue table and the `devcontainer.json` files under `.devcontainer/`. Never edit those generated files by hand.
 
+## Audience
+
+- `README.md` and the catalogue website are for everyone. Don't add contributor instructions or invitations to contribute there.
+- `CONTRIBUTING.md` is for Microsoft employees, the only people who can add projects.
+
 ## Ownership
 
 - Hanif Tadjik (@Hanifff) owns this repository and the demo catalogue, whoever contributes.

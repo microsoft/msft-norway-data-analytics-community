@@ -1,0 +1,42 @@
+# Keeps the repository quiet. A new issue is assigned to the maintainer, so GitHub notifies them
+# once; pull requests already request their review. dependabot.yml turns Dependabot's pull requests
+# off, and any that still arrive, such as for a new package manager, are closed.
+name: Triage
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened]
+
+permissions: {}
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  assign-issue:
+    name: Assign new issue
+    if: github.event_name == 'issues' && github.event.issue.user.login != 'Hanifff'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Assign it to the maintainer
+        env:
+          ISSUE: ${{ github.event.issue.number }}
+        run: gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/assignees" -f "assignees[]=Hanifff" --silent
+
+  close-dependabot:
+    name: Close Dependabot pull request
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Close it without merging
+        env:
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+        run: gh api --method PATCH "repos/$GITHUB_REPOSITORY/pulls/$PULL_REQUEST" -f state=closed --silent

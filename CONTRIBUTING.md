@@ -1,5 +1,8 @@
 # Contributing to Microsoft Norway Data & Analytics Community
 
+> **For Microsoft employees only.** Pull requests from anyone else aren't accepted. Everyone is
+> welcome to use the demos and to report problems in an issue.
+
 Welcome! Thank you for contributing to our community repository. This document provides detailed guidelines to ensure smooth collaboration and prevent conflicts.
 
 ---
@@ -22,7 +25,7 @@ Welcome! Thank you for contributing to our community repository. This document p
 
 ### ✅ Prerequisites
 
-- Microsoft Norway employee or authorized contributor
+- Microsoft employee
 - GitHub account with access to this repository
 - Familiarity with Git and GitHub workflow
 - Understanding of your project's purpose and scope
@@ -41,9 +44,9 @@ For more information, see the [Code of Conduct FAQ](https://opensource.microsoft
 
 ## Getting Started
 
-### Step 1: Choose How You Contribute
+### Step 1: Get Access and Create a Branch
 
-**Microsoft Norway team members: work on a branch in this repository.** You don't need a fork.
+Work on a branch in this repository. You don't need a fork.
 
 1. Link your GitHub account to your Microsoft account in the Microsoft open source portal, if you haven't already.
 2. Ask a maintainer to add you to the `msft-norway-data-analytics` team. The team has write access, so you can push branches here.
@@ -60,14 +63,7 @@ git checkout -b projects/[your-name]/[feature-description]
 git checkout -b projects/jsmith/customer-360-data-lake
 ```
 
-A branch here is simpler than a fork: there's no fork to keep in sync, and checks on your pull request start straight away.
-
-**Everyone else: fork the repository and open a pull request.** This is also the route while your team access is being set up. Push a branch to your fork and open a pull request against `main`.
-
-- The first time you contribute, the Microsoft policy bot checks whether you need to sign the [Contributor License Agreement](https://cla.opensource.microsoft.com). Microsoft employees don't.
-- If you're not a member of the Microsoft GitHub organization, a maintainer approves the workflow runs on your pull request before they start.
-
-Both routes end in the same pull request checks: Copilot review, CodeQL, secret scanning and a review from the maintainer.
+Every pull request gets a Copilot review, CodeQL, secret scanning and a review from the maintainer.
 
 ### Step 2: Understand Your Role
 
@@ -118,7 +114,7 @@ The `protect-main` ruleset enforces this on `main`:
 - CodeQL results and secret scanning alerts must be clean before merging.
 - Force pushes and deletion of `main` are blocked.
 
-The `Daily triage` workflow runs every morning and tells the maintainer about new pull requests and issues. It also closes the ones bots opened, unless someone has picked them up: comment on one, or assign it, to keep it open. Notices from the Microsoft policy bot always stay open.
+Dependabot doesn't open pull requests here, so keep your demo's dependencies up to date yourself. New issues are assigned to the maintainer automatically.
 
 Reference: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions-in-your-ide/add-repository-instructions-in-your-ide
 
@@ -171,6 +167,18 @@ projects/jsmith/
 - Push directly to `main` (use PR workflow)
 - Commit secrets, credentials, or large binaries
 - Remove others' content
+
+### Shared Folders
+
+- `templates/`: reusable solution templates by platform, with usage examples
+- `best-practices/`: architecture patterns, deployment strategies, security and performance guidance
+- `shared-resources/`: utility scripts, code snippets and common documentation
+
+Keep changes to these backward compatible, and update the related documentation.
+
+### Old Projects
+
+Archive projects that have been inactive for 12 months or more: move them to `archive/`, mark them as deprecated in their README and keep them as a reference.
 
 ---
 
@@ -287,7 +295,7 @@ git checkout -b projects/[your-name]/[project-name]
 mkdir -p projects/[your-name]/[project-name]/{architecture,code,deployment,documentation}
 
 # 3. Create comprehensive README
-# See README template in main README.md
+# See the README template under Documentation Standards
 
 # 4. Add a demo.json, then validate it and update the generated catalogue files
 node catalog/build.mjs
@@ -297,7 +305,7 @@ node catalog/build.mjs
 git add projects/[your-name]/[project-name]/ README.md .devcontainer/
 git commit -m "project: [your-name]/[project-name] - brief description"
 
-# 6. Push to remote (your fork, if you're not on the team)
+# 6. Push your branch
 git push origin projects/[your-name]/[project-name]
 
 # 7. Create Pull Request
@@ -323,6 +331,18 @@ git commit -m "feature: [templates/best-practices] - description"
 # - Description: Why this change, what it improves
 # - Request 2-3 peer reviewers
 # - Wait for approval before merging
+```
+
+### Commit Messages
+
+```
+project: [your-name]/[project-name] - brief description
+
+Example:
+project: jsmith/customer-data-lake - added Synapse pipeline templates
+feature: best-practices/security - updated latest authentication patterns
+chore: templates/fabric - reorganized folder structure
+docs: shared-resources - updated deployment guide
 ```
 
 ---
