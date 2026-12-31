@@ -125,7 +125,9 @@ jobs:
         run: |
           jq -r '.report[] | "- New: \(.line)"' "$RUNNER_TEMP/plan.json" >> "$GITHUB_STEP_SUMMARY"
 
-          if [ -n "$TEAMS_WEBHOOK_URL" ] && jq -e '.report != []' "$RUNNER_TEMP/plan.json" > /dev/null; then
+          # A manual run always posts, to test the Teams link.
+          if [ -n "$TEAMS_WEBHOOK_URL" ] && { [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] ||
+            jq -e '.report != []' "$RUNNER_TEMP/plan.json" > /dev/null; }; then
             jq --arg repo "$GH_REPO" '{
               type: "message",
               attachments: [{
@@ -136,7 +138,10 @@ jobs:
                   type: "AdaptiveCard",
                   version: "1.2",
                   body: [
-                    {type: "TextBlock", text: "New in \($repo)", weight: "Bolder", wrap: true},
+                    {
+                      type: "TextBlock", weight: "Bolder", wrap: true,
+                      text: (if .report == [] then "Nothing new in \($repo)" else "New in \($repo)" end)
+                    },
                     (.report[] | {type: "TextBlock", text: .line, wrap: true})
                   ]
                 }
