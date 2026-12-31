@@ -29,9 +29,9 @@ jobs:
       GH_REPO: ${{ github.repository }}
     steps:
       # A bot's pull request or issue stays open once a person comments on it, reviews it, commits
-      # to it or is assigned. Notices from Microsoft's policy bot can have deadlines, so they
-      # also stay open and are reported. The query takes the newest 100 of each, so new ones are
-      # always seen and a longer backlog clears over the next runs.
+      # to it or is assigned. Notices from Microsoft's policy bot also stay open and are reported,
+      # because the repository can be archived if nobody answers them. The query takes the newest
+      # 100 of each, so new ones are always seen and a longer backlog clears over the next runs.
       - name: Sort open pull requests and issues
         env:
           MAINTAINER: Hanifff
